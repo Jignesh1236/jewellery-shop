@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Auréa — fine jewellery crafted from recycled 18k gold, hand-matched pearls and lab-grown diamonds. Rings, necklaces, earrings and bracelets made to be kept."
+    />
+    <meta name="theme-color" content="#fdf9fa" />
+    <link rel="icon" type="image/svg+xml" href="/jewellery-shop/favicon.svg" />
+    <title>Auréa — Fine jewellery, made to be kept</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved/system theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem('aurea.theme');
+          var dark = saved
+            ? saved === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/jewellery-shop/assets/index-CUDcvy-e.js"></script>
+    <link rel="stylesheet" crossorigin href="/jewellery-shop/assets/index-DWQDGYJt.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
