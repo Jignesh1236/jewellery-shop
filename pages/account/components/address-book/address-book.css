@@ -1,0 +1,95 @@
+/* Address book */
+
+.address-book__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 600px) {
+  .address-book__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.address-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.address-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.address-card__head .badge {
+  gap: 0.2rem;
+}
+
+.address-card__lines {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.address-card__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.address-card__delete:hover {
+  color: var(--md-sys-color-error);
+}
+
+.address-book__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-4);
+  border: 1px dashed var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-md);
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+}
+
+.address-book__empty .md-title-medium {
+  color: var(--md-sys-color-on-surface);
+}
+
+.address-modal {
+  padding: var(--space-6) var(--space-5) var(--space-5);
+}
+
+.confirm-modal {
+  padding: var(--space-6) var(--space-5) var(--space-5);
+}
+
+.confirm-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.confirm-dialog p {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.confirm-dialog__danger {
+  --btn-container: var(--md-sys-color-error);
+  --btn-label: var(--md-sys-color-on-error);
+}

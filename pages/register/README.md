@@ -1,22 +1,19 @@
 # register/ — Create Account
 
 **Route:** `/register`
-**Goal:** let new customers create an account quickly — while keeping guest checkout available elsewhere.
+**Goal:** invite new clients in with a short, reassuring form (demo-only auth).
 
 ## Components (`pages/register/components/`)
 
 | Folder | Role | Notes |
 | --- | --- | --- |
-| `register-form/` | Name, email, password (+ strength/requirements), confirm password, terms checkbox, submit, link to `/login` | `<form>` with `autocomplete="name"`, `"email"`, `"new-password"`; password requirements visible as a checklist with text + icon (not color only); show/hide toggle with `aria-pressed`; terms checkbox has visible label + link; inline validation on blur; error summary focused on submit |
+| `register-form/` | Create-account card: name, email, password + confirm, terms checkbox, submit, link to sign in | Inline validation (password ≥8 chars with a number, matching confirm, terms accepted); stores a display profile in `localStorage['aurea.user']` (no password stored) and navigates to `/account` via `ctx.navigate`; success toast |
 
-## Page rules
+## Page layout (`pages/register/index.js` + `register.css`)
 
-- Layout and card styling mirror `login/` for a consistent auth experience; includes optional `social-login` pattern if the design calls for it (reuse the login page's component only if promoted to shared — otherwise keep a local variant).
-- Password requirements update live and are announced politely; don't block paste.
-- Clear success path: verify email notice or auto sign-in → redirect to `/account` or the `next` param.
-- **States:** idle, submitting, field errors, email-already-exists (with "Sign in instead" link), network error, success.
-- Don't pre-check marketing consent; transactional emails only unless opted in.
+- Single column on compact; two columns from 960px with an editorial flat-lay panel (`/images/editorial/bridal-flatlay.webp`) and a short brand quote.
+- Exported as `renderRegisterPage(ctx)`.
 
 ## Shared components used
 
-`site-header` (minimal variant), `site-footer`, `toast`.
+`site-header`, `site-footer`, `mobile-nav`, `cart-drawer`, `search-overlay`, `toast`.

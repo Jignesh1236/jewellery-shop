@@ -1,0 +1,75 @@
+/* Contact — FAQ accordion */
+
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) clamp(2rem, 6vw, 5rem);
+}
+
+.faq__head h2 {
+  max-width: 14ch;
+}
+
+.faq__list {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 3.5rem;
+  padding-block: var(--space-3);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--md-sys-motion-duration-short3) linear;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question:hover {
+  color: var(--md-sys-color-primary);
+}
+
+.faq__question:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--md-sys-shape-corner-xs);
+}
+
+.faq__chevron {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: transform var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+.faq__item[open] .faq__chevron {
+  transform: rotate(180deg);
+}
+
+.faq__answer {
+  padding-bottom: var(--space-5);
+  padding-inline-end: var(--space-7);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (min-width: 840px) {
+  .faq {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}

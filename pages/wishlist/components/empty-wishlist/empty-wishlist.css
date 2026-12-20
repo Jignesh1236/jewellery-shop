@@ -1,0 +1,30 @@
+/* Empty wishlist state */
+
+.empty-wishlist {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 5vw, 3rem);
+  text-align: center;
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.empty-wishlist__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: var(--space-2);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-secondary);
+}
+
+.empty-wishlist p {
+  max-width: 40ch;
+  margin-bottom: var(--space-3);
+  color: var(--md-sys-color-on-surface-variant);
+}

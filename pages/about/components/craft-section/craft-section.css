@@ -1,0 +1,108 @@
+/* About — craft process */
+
+.about-craft {
+  background: var(--md-sys-color-surface-container-low);
+  border-block: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.about-craft__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.about-craft__figure {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+
+.about-craft__frame {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--md-sys-shape-corner-xl);
+  background: var(--media-bg);
+}
+
+.about-craft__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-craft__badge {
+  position: absolute;
+  inset-block-end: var(--space-4);
+  inset-inline-start: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+}
+
+.about-craft__badge .md-label-medium {
+  color: var(--md-sys-color-on-surface-variant);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-craft__badge strong {
+  color: var(--md-sys-color-primary);
+}
+
+.about-craft__title {
+  max-width: 18ch;
+  margin-bottom: var(--space-4);
+}
+
+.about-craft__lead {
+  max-width: 36rem;
+  margin-bottom: var(--space-5);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.about-craft__steps {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  counter-reset: none;
+}
+
+.about-craft__step {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.about-craft__step:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.about-craft__num {
+  padding-top: 0.4rem;
+  color: var(--md-sys-color-secondary);
+  letter-spacing: 0.1em;
+}
+
+.about-craft__step h3 {
+  margin-bottom: 0.25rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+.about-craft__step p {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (min-width: 840px) {
+  .about-craft__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}

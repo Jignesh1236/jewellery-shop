@@ -1,0 +1,22 @@
+/* Wishlist page layout */
+
+.wishlist-page .page-hero {
+  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.wishlist-page__count {
+  display: block;
+  min-height: 1.5rem;
+  margin-top: var(--space-3);
+  color: var(--md-sys-color-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wishlist-page__count:empty {
+  display: none;
+}
+
+.wishlist-page__body {
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+}

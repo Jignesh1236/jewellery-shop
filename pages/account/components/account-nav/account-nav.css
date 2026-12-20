@@ -1,0 +1,96 @@
+/* Account navigation */
+
+.account-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-lg);
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.account-nav__list {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.account-nav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.account-nav__list li {
+  flex: 0 0 auto;
+}
+
+.account-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--md-sys-motion-easing-standard),
+    color 160ms var(--md-sys-motion-easing-standard);
+}
+
+@media (hover: hover) {
+  .account-nav__btn:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) 7%, transparent);
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+.account-nav__btn.is-active {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.account-nav__signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+
+@media (hover: hover) {
+  .account-nav__signout:hover {
+    color: var(--md-sys-color-error);
+    background: color-mix(in srgb, var(--md-sys-color-error) 8%, transparent);
+  }
+}
+
+@media (min-width: 900px) {
+  .account-nav__list {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .account-nav__btn {
+    width: 100%;
+  }
+
+  .account-nav__signout {
+    padding-top: var(--space-3);
+    margin-top: var(--space-1);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 0;
+    width: 100%;
+  }
+}

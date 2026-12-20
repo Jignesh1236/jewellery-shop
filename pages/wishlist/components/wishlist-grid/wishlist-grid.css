@@ -1,0 +1,35 @@
+/* Wishlist grid */
+
+.wishlist-grid__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.wishlist-grid__item {
+  min-width: 0;
+}
+
+.wishlist-grid__note {
+  margin-top: var(--space-5);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (min-width: 600px) {
+  .wishlist-grid__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 840px) {
+  .wishlist-grid__list {
+    gap: var(--space-5) var(--space-4);
+  }
+}
+
+@media (min-width: 1200px) {
+  .wishlist-grid__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -1,24 +1,19 @@
 # login/ — Sign In
 
-**Route:** `/login` (supports `?next=/cart` redirect)
-**Goal:** get returning customers signed in with as little friction as possible.
+**Route:** `/login`
+**Goal:** a calm, low-friction return path for existing clients (demo-only auth).
 
 ## Components (`pages/login/components/`)
 
 | Folder | Role | Notes |
 | --- | --- | --- |
-| `login-form/` | Email + password, show/hide password toggle, "Forgot password?" link, submit, link to `/register` | `<form>` with `autocomplete="email"` / `"current-password"`; show/hide toggle is a real button with `aria-pressed` + label; error summary announced and focused; loading state on submit; preserve email on failure |
-| `social-login/` | Divider "or continue with" + provider buttons (Google, Apple, …) | Each button names the provider; provider icons decorative; official brand assets only per provider guidelines; hide providers that aren't configured |
+| `login-form/` | Sign-in card: email, password with show/hide toggle, forgot-password helper, submit, link to register | Inline validation; stores a display profile in `localStorage['aurea.user']` (never a password) and navigates to `/account` via `ctx.navigate`; success toast |
 
-## Page rules
+## Page layout (`pages/login/index.js` + `login.css`)
 
-- Layout: single centered card (max-width ~400px), `surface-container` card with 12px radius; compact = padded full-width card.
-- Don't reveal whether an email exists in error messages ("Email or password is incorrect").
-- Rate-limit / lockout messaging; CAPTCHA only when necessary and accessible.
-- Redirect to `next` param after success (validate it's a local path); otherwise `/account`.
-- **States:** idle, submitting (disabled + spinner), invalid credentials, network error, success redirect.
-- MFA step (if enabled) renders inline in the same card (code input, `inputmode="numeric"`, `autocomplete="one-time-code"`).
+- Single column on compact; two columns from 960px with an editorial photo panel (`/images/editorial/gold-chains.webp`) and a short brand quote.
+- Exported as `renderLoginPage(ctx)`.
 
 ## Shared components used
 
-`site-header` (minimal variant), `site-footer`, `toast`, `modal` (forgot-password dialog, optional).
+`site-header`, `site-footer`, `mobile-nav`, `cart-drawer`, `search-overlay`, `toast`.

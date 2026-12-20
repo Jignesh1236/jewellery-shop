@@ -1,0 +1,103 @@
+/* 404 message */
+
+.not-found {
+  padding-block: clamp(2rem, 7vw, 5rem) clamp(3rem, 8vw, 6rem);
+}
+
+.not-found__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--md-sys-color-surface-container-lowest) 0%, transparent 62%),
+    var(--md-sys-color-surface-container-low);
+}
+
+.not-found__code {
+  position: absolute;
+  inset-block-start: -0.5rem;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  color: var(--md-sys-color-outline-variant);
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 24vw, 15rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.7;
+}
+
+.not-found__emblem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-secondary);
+}
+
+.not-found__panel .eyebrow,
+.not-found__title,
+.not-found__text,
+.not-found__actions,
+.not-found__links {
+  position: relative;
+}
+
+.not-found__title {
+  max-width: 18ch;
+  margin-bottom: var(--space-4);
+}
+
+.not-found__text {
+  max-width: 42ch;
+  margin-bottom: var(--space-6);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 var(--space-4);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.not-found__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--md-sys-color-primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.35em;
+}
+
+@media (hover: hover) {
+  .not-found__links a:hover {
+    text-decoration-color: currentColor;
+  }
+}

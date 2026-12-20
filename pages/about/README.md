@@ -1,23 +1,21 @@
-# about/ — About Us
+# about/ — Our Story
 
-**Route:** `/about`
-**Goal:** build trust — tell the brand story, show the people and values behind the store.
+**Route:** `/about` (anchors: `#story`, `#craft`)
+**Goal:** build trust in the maison — materials, craft and values — and lead gently into the shop.
 
 ## Components (`pages/about/components/`)
 
 | Folder | Role | Notes |
 | --- | --- | --- |
-| `about-hero/` | Page title (`<h1>`), short mission statement, supporting visual (image or 3D scene) | Visual has alt text/accessible description; text readable over imagery (scrim or solid surface); reduced-motion fallback |
-| `story-section/` | Narrative blocks: founding story, values, milestones/timeline | Alternating text + media; heading hierarchy h2/h3; body copy ≤ 65ch; images have dimensions + `loading="lazy"` |
-| `team-grid/` | Team members: photo, name, role, optional social link | Responsive auto-fit grid; portraits have meaningful alt (name + role); decorative social icons `aria-hidden` with labeled links |
+| `about-hero/` | Editorial split hero: `<h1>`, lead, CTAs, key facts, portrait photo with `data-parallax` | Uses `/images/hero/hero-editorial.webp`; `data-reveal` on copy and figure |
+| `story-section/` | Story copy (`#story` anchor) + four value cards (recycled gold, traceable stones, small batches, lifetime care) | Values use icon tokens (`leaf`, `gem`, `sparkle`, `shield`) |
+| `craft-section/` | Atelier photo + four-step craft process (`#craft` anchor) and CTA to `/shop` | Uses `/images/editorial/atelier-showcase.webp` |
 
 ## Page rules
 
-- Layout: max-width prose container (~72rem) with 16/24px side margins; alternate surface roles between sections for rhythm.
-- Content is scannable: short paragraphs, headings every 2–3 paragraphs, no walls of text.
-- **States:** mostly static; handle image loading errors with a neutral placeholder background.
-- Every claim/testimonial should be real content — no lorem ipsum in production.
-- Lead readers onward: include a soft CTA at the end (e.g., "Explore products" → `/shop` or "Contact us" → `/contact`).
+- Exported as `renderAboutPage()` from `pages/about/index.js`.
+- All anchors referenced by the footer (`#story`, `#craft`) exist on the page.
+- Mobile-first grid; two columns from 840px; photos sit on `--media-bg`.
 
 ## Shared components used
 

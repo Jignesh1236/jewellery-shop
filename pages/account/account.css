@@ -1,0 +1,49 @@
+/* Account page */
+
+.account-page__crumbs {
+  padding-top: var(--space-4);
+}
+
+.account-page__hero {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.account-page__title {
+  margin-bottom: var(--space-2);
+  color: var(--md-sys-color-on-surface);
+}
+
+.account-page__lead {
+  max-width: 44rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.account-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+
+.account-page__content {
+  min-width: 0;
+}
+
+.account-page__redirect {
+  padding-block: clamp(3rem, 8vw, 6rem);
+  text-align: center;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (min-width: 900px) {
+  .account-page__layout {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  .account-page__layout > nav {
+    position: sticky;
+    top: 7rem;
+  }
+}

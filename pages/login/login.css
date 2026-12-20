@@ -1,0 +1,75 @@
+/* Auth page layout (login + register use their own copy of these rules) */
+
+.auth-page {
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 5rem);
+}
+
+.auth-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+.auth-page__form-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.auth-page__form-col > * {
+  max-width: 30rem;
+}
+
+.auth-page__aside {
+  position: relative;
+  display: none;
+  overflow: hidden;
+  min-height: 100%;
+  border-radius: var(--md-sys-shape-corner-xl);
+  background: var(--media-bg);
+}
+
+.auth-page__aside img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth-page__aside-copy {
+  position: absolute;
+  inset-inline: var(--space-5);
+  inset-block-end: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-lg);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+}
+
+.auth-page__aside-copy .eyebrow {
+  margin-bottom: var(--space-2);
+}
+
+.auth-page__aside-copy blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+@media (min-width: 960px) {
+  .auth-page__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-block: var(--space-4);
+  }
+
+  .auth-page__aside {
+    display: block;
+    min-height: 34rem;
+  }
+}

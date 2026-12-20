@@ -1,24 +1,21 @@
-# contact/ — Contact & FAQ
+# contact/ — Contact & Client Care
 
-**Route:** `/contact`
-**Goal:** make it easy to reach support and answer common questions before they're asked.
+**Route:** `/contact` (anchors: `#shipping`, `#faq`)
+**Goal:** answer common questions fast and give a clear, low-friction way to reach client care.
 
 ## Components (`pages/contact/components/`)
 
 | Folder | Role | Notes |
 | --- | --- | --- |
-| `contact-form/` | Name, email, subject/topic select, message, submit | Visible labels; `type="email"`, `autocomplete`, appropriate `inputmode`; topic as native `<select>` or labeled radios; required fields marked in text; inline validation; error summary focused on submit; success replaces form with confirmation message (`role="status"`) |
-| `contact-info/` | Support email/phone (clickable `mailto:`/`tel:`), hours, response-time note, social links | Use `tel:` with `inputmode="tel"` display; social links have accessible names (`aria-label="Instagram"`) and rel="noopener" if `target="_blank"` |
-| `faq-accordion/` | Collapsible Q&A list, grouped by topic, with search/filter optional | Real `<button>` headers with `aria-expanded` + `aria-controls`; content stays in DOM or is properly hidden; keyboard operable; deep-linkable anchors (`#shipping`) |
+| `contact-form/` | Message form: name, email, topic, optional order number, message | Inline validation (`.field__error`, `aria-invalid`), in-place success panel with "Send another message", `showToast` on submit |
+| `contact-info/` | Client care card: email, telephone, atelier address, hours, appointment note | Links use `mailto:` / `tel:`; values from `BRAND` |
+| `faq-accordion/` | Native `<details>` FAQ list from `FAQS` | First item open; chevron rotates on open; 48px+ summary rows |
 
-## Page rules
+## Page layout (`pages/contact/index.js` + `contact.css`)
 
-- Layout: compact = `contact-info` → `contact-form` → `faq-accordion`; expanded = form (left, ~60%) + info (right, ~40%), FAQ full width below.
-- **States:** form idle/submitting/success/error; FAQ collapsed/expanded/filtered/no matches.
-- Accessible form rules are non-negotiable: labels, error text, focus management, 48px targets.
-- Don't expose a personal email in obfuscated JS-only tricks that break without JS — use a normal readable address or plain `mailto:`.
-- FAQ answers can link to `/shop`, `/account`, or policy pages.
+- Page hero → two-column form + info grid (form first on compact) → `#shipping` section (three `SHIPPING_SUMMARY` cards + delivery/returns copy) → `#faq`.
+- Exported as `renderContactPage()`.
 
 ## Shared components used
 
-`site-header`, `site-footer`, `mobile-nav`, `cart-drawer`, `search-overlay`, `toast`, `breadcrumbs`.
+`site-header`, `site-footer`, `mobile-nav`, `cart-drawer`, `search-overlay`, `toast`.

@@ -1,0 +1,64 @@
+/* Contact — message form */
+
+.contact-form {
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.contact-form__title {
+  margin-bottom: var(--space-5);
+}
+
+.contact-form__form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.contact-form__form .field textarea {
+  min-height: 9rem;
+}
+
+.contact-form__privacy {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.contact-form__privacy a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--md-sys-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.contact-form__form .btn {
+  justify-self: start;
+}
+
+.contact-form__success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.contact-form__success[hidden] {
+  display: none;
+}
+
+.contact-form__success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--space-1);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.contact-form__success p {
+  max-width: 38ch;
+  color: var(--md-sys-color-on-surface-variant);
+}
