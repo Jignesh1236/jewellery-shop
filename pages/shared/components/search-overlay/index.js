@@ -43,6 +43,9 @@ export function createSearchOverlay() {
         spellcheck="false"
         enterkeyhint="search"
         data-autofocus />
+      <button class="icon-btn icon-btn--sm search-panel__clear" type="button" data-clear aria-label="Clear search" hidden>
+        ${icon('close', { size: 18 })}
+      </button>
     </div>
     <p class="search-panel__status md-label-medium" data-status role="status" aria-live="polite"></p>
     <div class="search-panel__results" data-results></div>`;
@@ -59,6 +62,7 @@ export function createSearchOverlay() {
   });
 
   const input = content.querySelector('#site-search-input');
+  const clearBtn = content.querySelector('[data-clear]');
   const statusEl = content.querySelector('[data-status]');
   const resultsEl = content.querySelector('[data-results]');
 
@@ -66,6 +70,9 @@ export function createSearchOverlay() {
     const trimmed = query.trim();
     const q = trimmed.toLowerCase();
     let list;
+
+    // The in-field clear “×” only appears once there is something to clear.
+    clearBtn.hidden = input.value.length === 0;
 
     if (!q) {
       list = TRENDING.map(getProduct).filter(Boolean);
@@ -95,6 +102,12 @@ export function createSearchOverlay() {
   }
 
   input.addEventListener('input', () => render(input.value));
+
+  clearBtn.addEventListener('click', () => {
+    input.value = '';
+    render('');
+    input.focus();
+  });
 
   resultsEl.addEventListener('click', (event) => {
     const addBtn = event.target.closest('[data-add]');

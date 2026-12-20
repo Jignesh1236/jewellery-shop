@@ -9,11 +9,42 @@
   padding: 12px 12px 12px;
 }
 
+/* Leave room on the end side for the dialog close button, which sits beside
+   the field rather than on top of it. */
 .search-panel__field {
   position: relative;
   display: flex;
   align-items: center;
   flex: none;
+  margin-inline-end: 3.5rem;
+}
+
+/* Dialog close button: separate 44px control aligned with the 56px field. */
+.search-panel-modal .modal__close {
+  top: 18px; /* panel padding 12px + (56 - 44) / 2 */
+  inset-inline-end: 12px;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+}
+
+@media (hover: hover) {
+  .search-panel-modal .modal__close:hover {
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+.search-panel-modal .modal__close:focus-visible {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+
+@media (min-width: 600px) {
+  .search-panel-modal .modal__close {
+    top: 22px; /* panel padding 16px + (56 - 44) / 2 */
+    inset-inline-end: 16px;
+  }
 }
 
 .search-panel__icon {
@@ -27,12 +58,25 @@
 .search-panel__input {
   width: 100%;
   min-height: 3.5rem;
-  padding: 12px 56px 12px 48px; /* right clears the modal close button */
+  padding: 12px 48px; /* both sides clear the search icon and the clear button */
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-surface-container-lowest);
   color: var(--md-sys-color-on-surface);
   transition: border-color 150ms var(--md-sys-motion-easing-standard);
+}
+
+/* In-field clear button (appears only when the query is non-empty). */
+.search-panel__clear {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.search-panel__clear[hidden] {
+  display: none;
 }
 
 .search-panel__input::placeholder {
