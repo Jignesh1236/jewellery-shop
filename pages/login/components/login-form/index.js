@@ -1,6 +1,7 @@
 import './login-form.css';
 import { icon } from '@/lib/icons.js';
 import { showToast } from '@pages/shared/components/toast/index.js';
+import { withBase } from '@/lib/base.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const USER_KEY = 'aurea.user';
@@ -144,7 +145,7 @@ export function createLoginForm({ navigate, toast = showToast } = {}) {
     }
     toast(`Welcome back, ${name.split(' ')[0]}.`);
     if (typeof navigate === 'function') navigate('/account');
-    else window.location.href = '/account';
+    else window.location.href = withBase('/account');
   });
 
   return root;

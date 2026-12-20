@@ -1,5 +1,6 @@
 import './craft-section.css';
 import { icon } from '@/lib/icons.js';
+import { asset } from '@/lib/base.js';
 
 const STEPS = [
   {
@@ -34,7 +35,7 @@ export function createCraftSection() {
       <figure class="about-craft__figure" data-reveal>
         <div class="about-craft__frame">
           <img
-            src="/images/editorial/atelier-showcase.webp"
+            src="${asset('/images/editorial/atelier-showcase.webp')}"
             alt="A softly lit jewellery showcase displaying a necklace and rings in the Auréa atelier"
             width="1100"
             height="1300"

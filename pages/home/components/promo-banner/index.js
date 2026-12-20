@@ -1,6 +1,7 @@
 import './promo-banner.css';
 import { icon } from '@/lib/icons.js';
 import { BRAND } from '@/data/products.js';
+import { asset } from '@/lib/base.js';
 
 const END_KEY = 'aurea.promo.end';
 const DISMISS_KEY = 'aurea.promo.dismissed';
@@ -92,7 +93,7 @@ export function createPromoBanner() {
 
         <div class="promo__media" aria-hidden="true">
           <img
-            src="/images/editorial/gold-chains.webp"
+            src="${asset('/images/editorial/gold-chains.webp')}"
             alt=""
             width="900"
             height="900"

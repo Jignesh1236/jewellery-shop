@@ -1,9 +1,10 @@
 import './mobile-nav.css';
+import { BRAND } from '@/data/products.js';
 import { brandMark, icon } from '@/lib/icons.js';
 import { createModal } from '@pages/shared/components/modal/index.js';
+import { stripBase } from '@/lib/base.js';
 import { getCartCount, onCartChange } from '@/store/cart.js';
 import { getWishlist, onWishlistChange } from '@/store/wishlist.js';
-import { BRAND } from '@/data/products.js';
 
 const LINKS = [
   { label: 'All jewellery', href: '/shop' },
@@ -16,7 +17,7 @@ const LINKS = [
 ];
 
 function normalizePath(pathname) {
-  const path = String(pathname || '/').replace(/\/index\.html$/i, '/');
+  const path = stripBase(String(pathname || '/')).replace(/\/index\.html$/i, '/');
   return path.length > 1 ? path.replace(/\/+$/, '') : path;
 }
 

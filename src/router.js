@@ -9,6 +9,7 @@
  */
 import { getProduct, getCategory } from '@/data/products.js';
 import { initPageMotion } from '@/lib/motion.js';
+import { withBase, stripBase } from '@/lib/base.js';
 
 const DEFAULT_TITLE = 'Auréa — Fine jewellery, made to be kept';
 
@@ -119,9 +120,10 @@ let notFoundRenderer = null;
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Normalise a same-origin URL: strip trailing slash, map /index.html → /. */
+/** Normalise a same-origin URL to an app path: strips the deploy base, trailing slash and maps /index.html → /. */
 export function normalizeUrl(input) {
   const url = input instanceof URL ? new URL(input.href) : new URL(String(input), window.location.href);
+  url.pathname = stripBase(url.pathname);
   if (url.pathname === '/index.html') url.pathname = '/';
   if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\/+$/, '') || '/';
   return url;
@@ -168,12 +170,13 @@ function scrollToHash(hash) {
 async function renderLocation({ mode = 'top' } = {}) {
   const token = ++navToken;
   const url = new URL(window.location.href);
-  const match = matchRoute(url.pathname);
+  const appPath = stripBase(url.pathname);
+  const match = matchRoute(appPath);
   const params = match ? match.params : {};
   const routeName = match ? match.route.name : 'not-found';
 
   const ctx = {
-    path: url.pathname,
+    path: appPath,
     params,
     query: url.searchParams,
     hash: url.hash,
@@ -198,7 +201,7 @@ async function renderLocation({ mode = 'top' } = {}) {
       node = renderNotFound({ ...ctx, routeName: 'not-found' });
     }
   } catch (error) {
-    console.error('[router] Failed to render', url.pathname, error);
+    console.error('[router] Failed to render', appPath, error);
     node = fallbackError();
     title = 'Something went wrong — Auréa';
   }
@@ -237,7 +240,7 @@ async function renderLocation({ mode = 'top' } = {}) {
 
     document.dispatchEvent(
       new CustomEvent('aurea:route-changed', {
-        detail: { path: url.pathname, search: url.search, routeName },
+        detail: { path: appPath, search: url.search, routeName },
       }),
     );
   };
@@ -291,15 +294,21 @@ export async function navigate(href, { replace = false, scroll: scrollMode = 'to
     return;
   }
 
+  const browserPath = (appUrl) => `${withBase(appUrl.pathname)}${appUrl.search}${appUrl.hash}`;
+
   if (replace) {
     history.replaceState(
       { ...(history.state || {}), scrollY: scrollMode === 'keep' ? window.scrollY : 0 },
       '',
-      url,
+      browserPath(url),
     );
   } else {
-    history.replaceState({ ...(history.state || {}), scrollY: window.scrollY }, '', current);
-    history.pushState({ scrollY: 0 }, '', url);
+    history.replaceState(
+      { ...(history.state || {}), scrollY: window.scrollY },
+      '',
+      browserPath(current),
+    );
+    history.pushState({ scrollY: 0 }, '', browserPath(url));
   }
 
   await renderLocation({ mode: scrollMode === 'keep' ? 'keep' : 'top' });

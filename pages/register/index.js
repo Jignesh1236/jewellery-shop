@@ -1,4 +1,5 @@
 import './register.css';
+import { asset } from '@/lib/base.js';
 import { createRegisterForm } from './components/register-form/index.js';
 
 /**
@@ -14,7 +15,7 @@ export function renderRegisterPage(ctx = {}) {
       <div class="auth-page__form-col"></div>
       <aside class="auth-page__aside" aria-label="Auréa atelier">
         <img
-          src="/images/editorial/bridal-flatlay.webp"
+          src="${asset('/images/editorial/bridal-flatlay.webp')}"
           alt="Gold necklaces, rings and pearl hairpins arranged on an ivory surface"
           width="1300"
           height="1000"

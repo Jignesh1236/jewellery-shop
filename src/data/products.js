@@ -4,6 +4,7 @@
  * Unsplash — see public/images/CREDITS.md). Product names, prices and
  * descriptions are fictional demo content.
  */
+import { asset } from '@/lib/base.js';
 
 export const BRAND = {
   name: 'Auréa',
@@ -20,7 +21,7 @@ export const CATEGORIES = [
     id: 'rings',
     name: 'Rings',
     tagline: 'Solitaires, bands & signets',
-    image: '/images/categories/rings.webp',
+    image: asset('/images/categories/rings.webp'),
     alt: 'Rose gold ring with a rectangular pink gemstone and diamond halo',
     count: 3,
   },
@@ -28,7 +29,7 @@ export const CATEGORIES = [
     id: 'necklaces',
     name: 'Necklaces',
     tagline: 'Pendants, pearls & chains',
-    image: '/images/categories/necklaces.webp',
+    image: asset('/images/categories/necklaces.webp'),
     alt: 'Model wearing a fine pearl necklace',
     count: 4,
   },
@@ -36,7 +37,7 @@ export const CATEGORIES = [
     id: 'earrings',
     name: 'Earrings',
     tagline: 'Hoops, drops & studs',
-    image: '/images/categories/earrings.webp',
+    image: asset('/images/categories/earrings.webp'),
     alt: 'Model wearing gold hoop earrings',
     count: 4,
   },
@@ -44,7 +45,7 @@ export const CATEGORIES = [
     id: 'bracelets',
     name: 'Bracelets',
     tagline: 'Cuffs, chains & pearls',
-    image: '/images/categories/bracelets.webp',
+    image: asset('/images/categories/bracelets.webp'),
     alt: 'Model wearing a delicate gold bracelet',
     count: 3,
   },
@@ -76,10 +77,10 @@ export const PRODUCTS = [
     blurb: 'A single brilliant-cut diamond held high in a knife-edge gold band.',
     description:
       'Quietly confident and endlessly wearable. The Vera sets a hand-selected brilliant-cut diamond in four sculpted claws, raised just enough to catch the light from every angle. Finished by hand in our atelier and hallmarked for a lifetime of wear.',
-    image: '/images/products/vera-solitaire-ring-1.webp',
+    image: asset('/images/products/vera-solitaire-ring-1.webp'),
     gallery: [
-      { src: '/images/products/vera-solitaire-ring-1.webp', alt: 'Vera Solitaire Ring in 18k gold with a round brilliant diamond' },
-      { src: '/images/products/vera-solitaire-ring-2.webp', alt: 'Vera Solitaire Ring presented open in a navy jewellery box' },
+      { src: asset('/images/products/vera-solitaire-ring-1.webp'), alt: 'Vera Solitaire Ring in 18k gold with a round brilliant diamond' },
+      { src: asset('/images/products/vera-solitaire-ring-2.webp'), alt: 'Vera Solitaire Ring presented open in a navy jewellery box' },
     ],
     options: { label: 'Ring size', values: RING_SIZES },
     sku: 'AU-RG-001',
@@ -108,10 +109,10 @@ export const PRODUCTS = [
     blurb: 'A blush morganite framed by a halo of pavé-set diamonds.',
     description:
       'A celebration of soft colour. An emerald-cut morganite sits at the centre of a delicate halo of pavé diamonds, set on a gently tapering rose gold band. Made to order in your size and polished to a mirror finish.',
-    image: '/images/products/rose-aurora-ring-1.webp',
+    image: asset('/images/products/rose-aurora-ring-1.webp'),
     gallery: [
-      { src: '/images/products/rose-aurora-ring-1.webp', alt: 'Rosé Aurora Ring with a rectangular pink morganite and diamond halo' },
-      { src: '/images/products/rose-aurora-ring-2.webp', alt: 'Slim warm gold band photographed on a blush background' },
+      { src: asset('/images/products/rose-aurora-ring-1.webp'), alt: 'Rosé Aurora Ring with a rectangular pink morganite and diamond halo' },
+      { src: asset('/images/products/rose-aurora-ring-2.webp'), alt: 'Slim warm gold band photographed on a blush background' },
     ],
     options: { label: 'Ring size', values: RING_SIZES },
     sku: 'AU-RG-002',
@@ -141,10 +142,10 @@ export const PRODUCTS = [
     blurb: 'Three diamond-set bands stacked into one sculptural, luminous ring.',
     description:
       'Designed to mark past, present and future. The Celeste is a trio of slender pavé bands, each set with brilliant-cut diamonds and sculpted to nest together as one. Wear them stacked, or apart as a daily reminder.',
-    image: '/images/products/celeste-trilogy-ring-1.webp',
+    image: asset('/images/products/celeste-trilogy-ring-1.webp'),
     gallery: [
-      { src: '/images/products/celeste-trilogy-ring-1.webp', alt: 'Celeste Trilogy Ring, three pavé diamond bands stacked on ivory silk' },
-      { src: '/images/products/celeste-trilogy-ring-2.webp', alt: 'Three-row diamond ring resting on white fabric' },
+      { src: asset('/images/products/celeste-trilogy-ring-1.webp'), alt: 'Celeste Trilogy Ring, three pavé diamond bands stacked on ivory silk' },
+      { src: asset('/images/products/celeste-trilogy-ring-2.webp'), alt: 'Three-row diamond ring resting on white fabric' },
     ],
     options: { label: 'Ring size', values: RING_SIZES },
     sku: 'AU-RG-003',
@@ -174,10 +175,10 @@ export const PRODUCTS = [
     blurb: 'A luminous freshwater pearl suspended on a whisper-fine gold chain.',
     description:
       'Hold the light a little longer. A single hand-selected freshwater pearl rests at the end of our signature fine cable chain, finished in rich 18k gold vermeil. Layer it with shorter chains or let it shine alone.',
-    image: '/images/products/solaire-pendant-necklace-1.webp',
+    image: asset('/images/products/solaire-pendant-necklace-1.webp'),
     gallery: [
-      { src: '/images/products/solaire-pendant-necklace-1.webp', alt: 'Solaire pendant necklace with a pearl drop on a pale background' },
-      { src: '/images/products/solaire-pendant-necklace-2.webp', alt: 'Pendant necklace worn on a model against soft blue fabric' },
+      { src: asset('/images/products/solaire-pendant-necklace-1.webp'), alt: 'Solaire pendant necklace with a pearl drop on a pale background' },
+      { src: asset('/images/products/solaire-pendant-necklace-2.webp'), alt: 'Pendant necklace worn on a model against soft blue fabric' },
     ],
     options: { label: 'Chain length', values: NECKLACE_LENGTHS },
     sku: 'AU-NL-001',
@@ -207,11 +208,11 @@ export const PRODUCTS = [
     blurb: 'Hand-knotted freshwater pearls with a warm, mirror-bright lustre.',
     description:
       'A piece to be passed down. Each pearl is chosen by hand for its soft rose overtones and matched across the strand, then individually knotted on silk thread. Fastened with a solid 18k gold clasp.',
-    image: '/images/products/perla-strand-necklace-1.webp',
+    image: asset('/images/products/perla-strand-necklace-1.webp'),
     gallery: [
-      { src: '/images/products/perla-strand-necklace-1.webp', alt: 'Perla Strand Necklace worn on a model in a white top' },
-      { src: '/images/products/perla-strand-necklace-2.webp', alt: 'Close view of hand-knotted freshwater pearls' },
-      { src: '/images/products/perla-strand-necklace-3.webp', alt: 'Perla pearl necklace presented in a dark jewellery box' },
+      { src: asset('/images/products/perla-strand-necklace-1.webp'), alt: 'Perla Strand Necklace worn on a model in a white top' },
+      { src: asset('/images/products/perla-strand-necklace-2.webp'), alt: 'Close view of hand-knotted freshwater pearls' },
+      { src: asset('/images/products/perla-strand-necklace-3.webp'), alt: 'Perla pearl necklace presented in a dark jewellery box' },
     ],
     options: { label: 'Chain length', values: NECKLACE_LENGTHS },
     sku: 'AU-NL-002',
@@ -240,10 +241,10 @@ export const PRODUCTS = [
     blurb: 'A substantial curb chain with a soft, liquid shine.',
     description:
       'The everyday necklace, elevated. Our Gilded curb chain is plated in thick 18k gold vermeil over recycled silver, with hand-polished links that lie flat and feel weighty without feeling heavy. Layer it, or let it hold its own.',
-    image: '/images/products/gilded-chain-necklace-1.webp',
+    image: asset('/images/products/gilded-chain-necklace-1.webp'),
     gallery: [
-      { src: '/images/products/gilded-chain-necklace-1.webp', alt: 'Gilded curb chain necklace arranged on a soft yellow background' },
-      { src: '/images/products/gilded-chain-necklace-2.webp', alt: 'Gold chain necklace laid out on a white surface' },
+      { src: asset('/images/products/gilded-chain-necklace-1.webp'), alt: 'Gilded curb chain necklace arranged on a soft yellow background' },
+      { src: asset('/images/products/gilded-chain-necklace-2.webp'), alt: 'Gold chain necklace laid out on a white surface' },
     ],
     options: { label: 'Chain length', values: NECKLACE_LENGTHS },
     sku: 'AU-NL-003',
@@ -272,10 +273,10 @@ export const PRODUCTS = [
     blurb: 'A single brilliant pendant on a delicate rose gold chain.',
     description:
       'Made for candlelit evenings. One round brilliant-cut diamond sits in a six-claw setting at the heart of a fine rose gold chain, catching the light with every movement. Equally at home with a silk slip or a white shirt.',
-    image: '/images/products/rouge-eclat-necklace-1.webp',
+    image: asset('/images/products/rouge-eclat-necklace-1.webp'),
     gallery: [
-      { src: '/images/products/rouge-eclat-necklace-1.webp', alt: 'Rouge Éclat diamond pendant necklace against warm red fabric' },
-      { src: '/images/products/rouge-eclat-necklace-2.webp', alt: 'Gold pendant necklace displayed on a dark presentation box' },
+      { src: asset('/images/products/rouge-eclat-necklace-1.webp'), alt: 'Rouge Éclat diamond pendant necklace against warm red fabric' },
+      { src: asset('/images/products/rouge-eclat-necklace-2.webp'), alt: 'Gold pendant necklace displayed on a dark presentation box' },
     ],
     options: { label: 'Chain length', values: NECKLACE_LENGTHS },
     sku: 'AU-NL-004',
@@ -305,10 +306,10 @@ export const PRODUCTS = [
     blurb: 'Sculpted huggie hoops light enough to forget you are wearing them.',
     description:
       'The pair you will reach for every morning. Our best-selling Dune hoops are gently tapered for a sculptural profile that hugs the lobe, with a secure hinged snap closure and a feather-light feel.',
-    image: '/images/products/dune-huggie-hoops-1.webp',
+    image: asset('/images/products/dune-huggie-hoops-1.webp'),
     gallery: [
-      { src: '/images/products/dune-huggie-hoops-1.webp', alt: 'Pair of Dune huggie hoop earrings in gold on a white surface' },
-      { src: '/images/products/dune-huggie-hoops-2.webp', alt: 'Model wearing gold huggie hoop earrings' },
+      { src: asset('/images/products/dune-huggie-hoops-1.webp'), alt: 'Pair of Dune huggie hoop earrings in gold on a white surface' },
+      { src: asset('/images/products/dune-huggie-hoops-2.webp'), alt: 'Model wearing gold huggie hoop earrings' },
     ],
     options: { label: 'Finish', values: EAR_FINISH },
     sku: 'AU-ER-001',
@@ -337,10 +338,10 @@ export const PRODUCTS = [
     blurb: 'Fluid, sculpted drops that move like molten gold.',
     description:
       'Inspired by the curves of a calla lily, each Calliope drop is hand-formed from recycled 18k gold and polished to a soft, liquid sheen. They catch the light from every angle and feel remarkably light on the ear.',
-    image: '/images/products/calliope-drop-earrings-1.webp',
+    image: asset('/images/products/calliope-drop-earrings-1.webp'),
     gallery: [
-      { src: '/images/products/calliope-drop-earrings-1.webp', alt: 'Pair of Calliope sculpted gold drop earrings on a pale surface' },
-      { src: '/images/products/calliope-drop-earrings-2.webp', alt: 'Calliope drop earring worn on a model' },
+      { src: asset('/images/products/calliope-drop-earrings-1.webp'), alt: 'Pair of Calliope sculpted gold drop earrings on a pale surface' },
+      { src: asset('/images/products/calliope-drop-earrings-2.webp'), alt: 'Calliope drop earring worn on a model' },
     ],
     options: { label: 'Finish', values: EAR_FINISH },
     sku: 'AU-ER-002',
@@ -369,10 +370,10 @@ export const PRODUCTS = [
     blurb: 'Hand-carved blossoms in warm gold — a quiet daily indulgence.',
     description:
       'A small sculpture for the lobe. Each Fleur stud is carved with layered petals that bloom around a polished centre, then finished in warm 18k gold. Subtle enough for day, polished enough for evening.',
-    image: '/images/products/fleur-blossom-studs-1.webp',
+    image: asset('/images/products/fleur-blossom-studs-1.webp'),
     gallery: [
-      { src: '/images/products/fleur-blossom-studs-1.webp', alt: 'Pair of Fleur blossom gold stud earrings on white cloth' },
-      { src: '/images/products/fleur-blossom-studs-2.webp', alt: 'Model wearing delicate gold stud earrings' },
+      { src: asset('/images/products/fleur-blossom-studs-1.webp'), alt: 'Pair of Fleur blossom gold stud earrings on white cloth' },
+      { src: asset('/images/products/fleur-blossom-studs-2.webp'), alt: 'Model wearing delicate gold stud earrings' },
     ],
     options: { label: 'Finish', values: EAR_FINISH },
     sku: 'AU-ER-003',
@@ -402,10 +403,10 @@ export const PRODUCTS = [
     blurb: 'Emerald and tsavorite drops set in hand-finished gold.',
     description:
       'A limited edition of 50 pairs. Deep green emeralds and bright tsavorites are pavé-set into sculpted gold drops, evoking a garden after rain. Each pair is numbered on the reverse and arrives in our keepsake presentation box.',
-    image: '/images/products/jade-orchid-drops-1.webp',
+    image: asset('/images/products/jade-orchid-drops-1.webp'),
     gallery: [
-      { src: '/images/products/jade-orchid-drops-1.webp', alt: 'Jade Orchid drop earrings with green gemstones next to orchid blooms' },
-      { src: '/images/products/jade-orchid-drops-2.webp', alt: 'Pair of emerald drop earrings resting on a garden stone' },
+      { src: asset('/images/products/jade-orchid-drops-1.webp'), alt: 'Jade Orchid drop earrings with green gemstones next to orchid blooms' },
+      { src: asset('/images/products/jade-orchid-drops-2.webp'), alt: 'Pair of emerald drop earrings resting on a garden stone' },
     ],
     options: { label: 'Finish', values: EAR_FINISH },
     sku: 'AU-ER-004',
@@ -434,10 +435,10 @@ export const PRODUCTS = [
     blurb: 'Lustrous freshwater pearls threaded on a delicate gold chain.',
     description:
       'Soft pearls meet warm gold in a bracelet that feels like a secret. Ariadne pairs hand-selected freshwater pearls with fine gold links and an adjustable clasp, so it sits just where you want it.',
-    image: '/images/products/ariadne-pearl-bracelet-1.webp',
+    image: asset('/images/products/ariadne-pearl-bracelet-1.webp'),
     gallery: [
-      { src: '/images/products/ariadne-pearl-bracelet-1.webp', alt: 'Ariadne pearl bracelet draped over a scallop shell' },
-      { src: '/images/products/ariadne-pearl-bracelet-2.webp', alt: 'Delicate pearl and gold bracelets styled on smooth river stones' },
+      { src: asset('/images/products/ariadne-pearl-bracelet-1.webp'), alt: 'Ariadne pearl bracelet draped over a scallop shell' },
+      { src: asset('/images/products/ariadne-pearl-bracelet-2.webp'), alt: 'Delicate pearl and gold bracelets styled on smooth river stones' },
     ],
     options: { label: 'Length', values: BRACELET_LENGTHS },
     sku: 'AU-BR-001',
@@ -466,10 +467,10 @@ export const PRODUCTS = [
     blurb: 'A feather-light cuff sculpted from a single gilded leaf.',
     description:
       'Moulded from a single leaf and gilded in 18k gold vermeil, the Isla cuff wraps the wrist with an open, adjustable silhouette. Wear it alone as a quiet statement, or stack it with the Mirabel chain.',
-    image: '/images/products/isla-cuff-bracelet-1.webp',
+    image: asset('/images/products/isla-cuff-bracelet-1.webp'),
     gallery: [
-      { src: '/images/products/isla-cuff-bracelet-1.webp', alt: 'Isla leaf cuff bracelet in gold on a dark ground' },
-      { src: '/images/products/isla-cuff-bracelet-2.webp', alt: 'Slim gold bracelet worn on a model’s wrist' },
+      { src: asset('/images/products/isla-cuff-bracelet-1.webp'), alt: 'Isla leaf cuff bracelet in gold on a dark ground' },
+      { src: asset('/images/products/isla-cuff-bracelet-2.webp'), alt: 'Slim gold bracelet worn on a model’s wrist' },
     ],
     options: { label: 'Length', values: BRACELET_LENGTHS },
     sku: 'AU-BR-002',
@@ -499,10 +500,10 @@ export const PRODUCTS = [
     blurb: 'A fine cable chain with a single charm that catches the light.',
     description:
       'Made for stacking and made for every day. The Mirabel is a fine 18k gold cable chain finished with a single polished drop charm and an adjustable extender, so it layers effortlessly with your watch and cuffs.',
-    image: '/images/products/mirabel-chain-bracelet-1.webp',
+    image: asset('/images/products/mirabel-chain-bracelet-1.webp'),
     gallery: [
-      { src: '/images/products/mirabel-chain-bracelet-1.webp', alt: 'Mirabel gold chain bracelet worn on a model’s wrist' },
-      { src: '/images/products/mirabel-chain-bracelet-2.webp', alt: 'Fine gold chain bracelet with a drop charm on a model’s wrist' },
+      { src: asset('/images/products/mirabel-chain-bracelet-1.webp'), alt: 'Mirabel gold chain bracelet worn on a model’s wrist' },
+      { src: asset('/images/products/mirabel-chain-bracelet-2.webp'), alt: 'Fine gold chain bracelet with a drop charm on a model’s wrist' },
     ],
     options: { label: 'Length', values: BRACELET_LENGTHS },
     sku: 'AU-BR-003',

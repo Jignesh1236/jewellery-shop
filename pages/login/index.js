@@ -1,4 +1,5 @@
 import './login.css';
+import { asset } from '@/lib/base.js';
 import { createLoginForm } from './components/login-form/index.js';
 
 /**
@@ -14,7 +15,7 @@ export function renderLoginPage(ctx = {}) {
       <div class="auth-page__form-col"></div>
       <aside class="auth-page__aside" aria-label="Auréa atelier">
         <img
-          src="/images/editorial/gold-chains.webp"
+          src="${asset('/images/editorial/gold-chains.webp')}"
           alt="A close-up of layered gold chains and heirloom jewellery"
           width="1000"
           height="1200"

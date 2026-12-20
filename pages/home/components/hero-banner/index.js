@@ -1,5 +1,6 @@
 import './hero-banner.css';
 import { icon } from '@/lib/icons.js';
+import { asset } from '@/lib/base.js';
 import { renderRatingStars } from '@pages/shared/components/rating-stars/index.js';
 
 /** Home hero: editorial headline + portrait photography, CTAs and trust bar. */
@@ -33,7 +34,7 @@ export function createHeroBanner() {
           <div class="hero__frame">
             <img
               class="hero__img"
-              src="/images/hero/hero-editorial.webp"
+              src="${asset('/images/hero/hero-editorial.webp')}"
               alt="Model in an emerald satin gown wearing emerald and diamond jewellery"
               width="1200"
               height="1500"
@@ -50,7 +51,7 @@ export function createHeroBanner() {
 
         <div class="hero__chip hero__chip--product">
           <span class="hero__chip-thumb">
-            <img src="/images/products/vera-solitaire-ring-1.webp" alt="" width="56" height="56" loading="lazy" decoding="async" />
+            <img src="${asset('/images/products/vera-solitaire-ring-1.webp')}" alt="" width="56" height="56" loading="lazy" decoding="async" />
           </span>
           <span class="hero__chip-text">
             <span class="md-title-small">Vera Solitaire Ring</span>

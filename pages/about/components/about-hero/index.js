@@ -1,5 +1,6 @@
 import './about-hero.css';
 import { icon } from '@/lib/icons.js';
+import { asset } from '@/lib/base.js';
 
 /**
  * Editorial about hero — headline left, portrait photography right.
@@ -47,7 +48,7 @@ export function createAboutHero() {
         <div class="about-hero__frame">
           <img
             class="about-hero__img"
-            src="/images/hero/hero-editorial.webp"
+            src="${asset('/images/hero/hero-editorial.webp')}"
             alt="Model in an emerald satin gown wearing emerald and diamond jewellery"
             width="1200"
             height="1500"

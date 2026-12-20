@@ -1,6 +1,7 @@
 import './site-header.css';
 import { brandMark, icon } from '@/lib/icons.js';
 import { getTheme, onThemeChange, toggleTheme } from '@/lib/theme.js';
+import { stripBase } from '@/lib/base.js';
 import { getCartCount, onCartChange } from '@/store/cart.js';
 import { getWishlist, onWishlistChange } from '@/store/wishlist.js';
 
@@ -15,7 +16,7 @@ const NAV_LINKS = [
 ];
 
 function normalizePath(pathname) {
-  const path = String(pathname || '/').replace(/\/index\.html$/i, '/');
+  const path = stripBase(String(pathname || '/')).replace(/\/index\.html$/i, '/');
   return path.length > 1 ? path.replace(/\/+$/, '') : path;
 }
 
