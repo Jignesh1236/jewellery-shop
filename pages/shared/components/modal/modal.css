@@ -1,0 +1,127 @@
+/* Modal primitive — center dialog, side sheets, drawers, top sheet */
+
+html.modal-open,
+html.modal-open body {
+  overflow: hidden;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--md-sys-color-scrim);
+  opacity: 0;
+  transition: opacity 220ms var(--md-sys-motion-easing-standard);
+}
+
+.modal.is-open .modal__scrim {
+  opacity: 0.32;
+}
+
+.modal__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--md-sys-elevation-3);
+  opacity: 0;
+  transition:
+    transform 300ms var(--md-sys-motion-easing-emphasized-decelerate),
+    opacity 180ms linear;
+  outline: none;
+}
+
+.modal.is-open .modal__panel {
+  opacity: 1;
+  transform: none;
+}
+
+.modal__content {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal__close {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 2;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ---- Center dialog ---- */
+.modal--center {
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal--center .modal__panel {
+  width: min(100%, 32rem);
+  max-height: min(88dvh, 48rem);
+  border-radius: var(--md-sys-shape-corner-xl);
+  transform: translateY(12px) scale(0.98);
+}
+
+/* ---- Right sheet (cart drawer) ---- */
+.modal--right {
+  justify-content: flex-end;
+}
+
+.modal--right .modal__panel {
+  width: min(100%, 26rem);
+  height: 100dvh;
+  border-start-start-radius: var(--md-sys-shape-corner-xl);
+  border-end-start-radius: var(--md-sys-shape-corner-xl);
+  transform: translateX(100%);
+}
+
+@media (max-width: 480px) {
+  .modal--right .modal__panel {
+    border-radius: 0;
+  }
+}
+
+/* ---- Left drawer (mobile navigation) ---- */
+.modal--left {
+  justify-content: flex-start;
+}
+
+.modal--left .modal__panel {
+  width: min(86%, 20rem);
+  height: 100dvh;
+  border-start-end-radius: var(--md-sys-shape-corner-xl);
+  border-end-end-radius: var(--md-sys-shape-corner-xl);
+  transform: translateX(-100%);
+}
+
+/* ---- Top sheet (search) ---- */
+.modal--top {
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) 16px 16px;
+}
+
+.modal--top .modal__panel {
+  width: min(100%, 40rem);
+  margin-top: min(6vh, 3rem);
+  max-height: min(82dvh, 44rem);
+  border-radius: var(--md-sys-shape-corner-xl);
+  transform: translateY(-14px) scale(0.98);
+}

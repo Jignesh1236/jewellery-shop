@@ -1,0 +1,100 @@
+/* Toast / snackbar */
+
+.toast-region {
+  position: fixed;
+  inset-inline: 0;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 16px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: min(100%, 32rem);
+  min-height: 3rem;
+  padding: 2px 2px 2px 16px;
+  border-radius: var(--md-sys-shape-corner-xs);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  box-shadow: var(--md-sys-elevation-3);
+  font-size: 0.875rem;
+  line-height: 1.429;
+  letter-spacing: 0.0156rem;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 200ms var(--md-sys-motion-easing-standard),
+    transform 300ms var(--md-sys-motion-easing-emphasized-decelerate);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.toast__msg {
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+
+.toast__action {
+  position: relative;
+  flex: none;
+  min-height: 2.5rem;
+  padding-inline: 12px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-inverse-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.0063rem;
+  white-space: nowrap;
+}
+
+/* 40px visual + 4px each side = 48px hit area */
+.toast__action::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+@media (hover: hover) {
+  .toast__action:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+.toast__close {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* 44px visual + 2px each side = 48px hit area */
+.toast__close::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
+
+@media (hover: hover) {
+  .toast__close:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    opacity: 1;
+  }
+}
