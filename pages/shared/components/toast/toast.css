@@ -21,7 +21,7 @@
   max-width: min(100%, 32rem);
   min-height: 3.25rem;
   padding: 4px 4px 4px 16px;
-  border: 1px solid color-mix(in srgb, var(--md-sys-color-inverse-on-surface) 12%, transparent);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-lg);
   background: var(--md-sys-color-inverse-surface);
   color: var(--md-sys-color-inverse-on-surface);

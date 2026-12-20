@@ -7,7 +7,7 @@ const STORAGE_KEY = 'aurea.theme';
 const media = window.matchMedia('(prefers-color-scheme: dark)');
 const listeners = new Set();
 
-const THEME_COLORS = { light: '#fbf8f2', dark: '#12100c' };
+const THEME_COLORS = { light: '#fdf9fa', dark: '#150f11' };
 
 function getSaved() {
   try {

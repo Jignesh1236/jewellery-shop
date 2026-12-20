@@ -42,7 +42,7 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-8) var(--space-5);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-xl);
   background: var(--md-sys-color-surface-container-low);
   text-align: center;

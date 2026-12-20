@@ -48,9 +48,9 @@
   justify-content: center;
   min-height: 2.75rem;
   padding-inline: 1rem;
-  border: 1px solid var(--md-sys-color-outline);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-full);
-  background: var(--md-sys-color-surface-container-lowest);
+  background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
   font-size: 0.8125rem;
   letter-spacing: 0.02em;
@@ -62,7 +62,7 @@
 
 @media (hover: hover) {
   .variant-option:hover .variant-option__chip {
-    border-color: var(--md-sys-color-on-surface);
+    background: var(--md-sys-color-surface-container-high);
   }
 }
 

@@ -1,7 +1,7 @@
 /* Product info tabs */
 
 .product-tabs {
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
   padding-top: var(--space-4);
 }
 
@@ -9,7 +9,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-5);
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  border-bottom: 0;
   margin-bottom: var(--space-5);
 }
 
@@ -71,7 +71,7 @@
   grid-template-columns: 10rem minmax(0, 1fr);
   gap: var(--space-3);
   padding-block: var(--space-3);
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  border-bottom: 0;
 }
 
 .product-tabs__specs dt {

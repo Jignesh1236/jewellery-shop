@@ -22,7 +22,7 @@
   gap: var(--space-4);
   margin-top: var(--space-5);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .product-page__tabs {

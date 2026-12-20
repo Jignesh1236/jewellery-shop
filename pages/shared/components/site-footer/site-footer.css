@@ -4,7 +4,7 @@
   margin-top: clamp(3rem, 7vw, 5.5rem);
   padding-block: var(--space-8) var(--space-5);
   background: var(--md-sys-color-surface-container-low);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .site-footer__top {
@@ -81,7 +81,7 @@
   gap: var(--space-3) var(--space-5);
   margin-top: var(--space-7);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .site-footer__copy {
@@ -122,10 +122,10 @@
   display: inline-flex;
   align-items: center;
   min-height: 1.75rem;
-  padding-inline: 10px;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-xs);
-  background: var(--md-sys-color-surface-container-lowest);
+  padding-inline: 12px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface-variant);
 }
 

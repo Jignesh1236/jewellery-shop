@@ -17,7 +17,7 @@
   display: grid;
   gap: var(--space-5);
   padding-top: clamp(2rem, 5vw, 3.5rem);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .contact-shipping__head h2 {

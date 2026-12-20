@@ -9,7 +9,7 @@
   min-width: 0;
   height: 100%;
   background: var(--md-sys-color-surface-container-low);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-md);
   overflow: hidden;
   transition:
@@ -80,7 +80,7 @@
 }
 
 .product-card__badge .badge {
-  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+  border: 0;
   box-shadow: var(--md-sys-elevation-1);
 }
 
@@ -94,7 +94,7 @@
   width: 2.75rem;
   height: 2.75rem;
   background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 88%, transparent);
-  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 85%, transparent);
+  border: 0;
   color: var(--md-sys-color-on-surface);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);

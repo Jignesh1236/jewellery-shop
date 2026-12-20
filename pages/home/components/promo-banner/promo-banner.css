@@ -14,8 +14,8 @@
   grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   border-radius: var(--md-sys-shape-corner-xl);
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+  background: var(--burgundy-deep);
+  color: var(--burgundy-deep-ink);
 }
 
 .promo__dismiss {
@@ -69,9 +69,10 @@
 
 .promo__code {
   display: inline-block;
-  padding: 0 0.4em;
-  border: 1px dashed currentColor;
+  padding: 0.05em 0.45em;
+  border: 0;
   border-radius: var(--md-sys-shape-corner-sm);
+  background: color-mix(in srgb, var(--burgundy-deep-ink) 16%, transparent);
   font-family: var(--font-body);
   font-size: 0.72em;
   font-weight: 500;

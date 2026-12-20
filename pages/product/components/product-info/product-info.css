@@ -33,7 +33,7 @@
 
 .product-info__price {
   padding-block: var(--space-2);
-  border-block: 1px solid var(--md-sys-color-outline-variant);
+  border-block: 0;
 }
 
 .product-info__blurb {
@@ -42,7 +42,7 @@
 
 .product-info__material {
   color: var(--md-sys-color-on-surface-variant);
-  font-style: italic;
+  font-style: normal;
 }
 
 .product-info__stock {

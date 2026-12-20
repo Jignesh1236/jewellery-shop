@@ -20,7 +20,7 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 999px;
-  border: 1px solid var(--md-sys-color-outline);
+  border: 0;
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 500;

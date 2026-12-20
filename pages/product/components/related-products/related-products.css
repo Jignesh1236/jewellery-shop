@@ -2,7 +2,7 @@
 
 .related {
   padding-block: clamp(2rem, 5vw, 4rem);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .related__head {

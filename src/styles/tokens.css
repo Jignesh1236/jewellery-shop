@@ -1,77 +1,82 @@
 /* ==========================================================================
    Design tokens — Auréa Fine Jewellery
    Material 3 role names kept stable (--md-sys-*) so every component reads
-   semantic roles, never raw colours. Light: warm ivory + deep emerald + antique
-   gold. Dark: espresso + champagne gold. No coloured glows anywhere.
+   semantic roles, never raw colours. Clean burgundy palette on near-white
+   surfaces (light) and deep plum-burgundy (dark). One normal font family, no
+   coloured glows and no hard borders anywhere.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* ---------- Type families (max 2) ---------- */
-  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
-  --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --md-ref-typeface-brand: var(--font-display);
+  /* ---------- Type family (one normal sans-serif everywhere) ---------- */
+  --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --md-ref-typeface-brand: var(--font-body);
   --md-ref-typeface-plain: var(--font-body);
 
   /* ---------- Color roles (light) ---------- */
-  --md-sys-color-primary: #1f3d33;
-  --md-sys-color-on-primary: #fbf8f2;
-  --md-sys-color-primary-container: #d9e6df;
-  --md-sys-color-on-primary-container: #10241d;
+  --md-sys-color-primary: #7a1e33;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #f7e3e7;
+  --md-sys-color-on-primary-container: #3c0b18;
 
-  --md-sys-color-secondary: #7d5f30;
+  --md-sys-color-secondary: #8a4a57;
   --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #f1e5cf;
-  --md-sys-color-on-secondary-container: #35270f;
+  --md-sys-color-secondary-container: #f4e3e6;
+  --md-sys-color-on-secondary-container: #3a121b;
 
-  --md-sys-color-tertiary: #8a4a3c;
+  --md-sys-color-tertiary: #7d3550;
   --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #f6ddd4;
-  --md-sys-color-on-tertiary-container: #3b1811;
+  --md-sys-color-tertiary-container: #f5e0e8;
+  --md-sys-color-on-tertiary-container: #3b0f21;
 
-  --md-sys-color-error: #a1332a;
+  --md-sys-color-error: #b3261e;
   --md-sys-color-on-error: #ffffff;
-  --md-sys-color-error-container: #fbe2df;
+  --md-sys-color-error-container: #fbe4e2;
   --md-sys-color-on-error-container: #410e0b;
 
-  --md-sys-color-background: #fbf8f2;
-  --md-sys-color-on-background: #1e1c17;
-  --md-sys-color-surface: #fbf8f2;
-  --md-sys-color-on-surface: #1e1c17;
-  --md-sys-color-surface-variant: #ece5d8;
-  --md-sys-color-on-surface-variant: #57503f;
+  --md-sys-color-background: #fdf9fa;
+  --md-sys-color-on-background: #221a1c;
+  --md-sys-color-surface: #fdf9fa;
+  --md-sys-color-on-surface: #221a1c;
+  --md-sys-color-surface-variant: #f2e7e9;
+  --md-sys-color-on-surface-variant: #615256;
 
-  --md-sys-color-surface-dim: #e5ded0;
-  --md-sys-color-surface-bright: #fbf8f2;
+  --md-sys-color-surface-dim: #ebe0e2;
+  --md-sys-color-surface-bright: #ffffff;
   --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f6f1e8;
-  --md-sys-color-surface-container: #f0eade;
-  --md-sys-color-surface-container-high: #e9e2d4;
-  --md-sys-color-surface-container-highest: #e1d9c9;
+  --md-sys-color-surface-container-low: #f9f1f2;
+  --md-sys-color-surface-container: #f4e8ea;
+  --md-sys-color-surface-container-high: #eedfe2;
+  --md-sys-color-surface-container-highest: #e7d5d9;
 
-  --md-sys-color-outline: #8b8372;
-  --md-sys-color-outline-variant: #ddd5c4;
-  --md-sys-color-shadow: #1e1c17;
-  --md-sys-color-scrim: #12100c;
+  --md-sys-color-outline: #8b787c;
+  --md-sys-color-outline-variant: #e9dbde;
+  --md-sys-color-shadow: #2a1117;
+  --md-sys-color-scrim: #140a0d;
 
-  --md-sys-color-inverse-surface: #1f3d33;
-  --md-sys-color-inverse-on-surface: #f6f1e6;
-  --md-sys-color-inverse-primary: #d9bc8c;
+  --md-sys-color-inverse-surface: #3a2429;
+  --md-sys-color-inverse-on-surface: #fbf1f3;
+  --md-sys-color-inverse-primary: #f0b3bf;
 
-  /* Rating stars (amber-brown, AA on ivory) */
-  --color-rating: #8f6300;
+  /* Deep burgundy for editorial panels (same in both themes) */
+  --burgundy-deep: #5d1427;
+  --burgundy-deep-ink: #fdf3f4;
 
-  /* ---------- Warm media palette (theme-independent backdrops for photos) ---------- */
-  --pastel-lavender: #efe6d6;
-  --pastel-peach: #f4e4d3;
-  --pastel-sage: #e3e9dd;
-  --pastel-sky: #e4e8e6;
-  --pastel-rose: #f4e1dc;
+  /* Rating stars (amber-brown, AA on light surfaces) */
+  --color-rating: #9a6700;
 
-  /* Photo backdrops: warm neutral so photos sit on a calm surface in both themes */
-  --media-bg: #ece5d8;
-  --media-border: rgba(30, 28, 23, 0.08);
+  /* ---------- Soft media palette (for tinted backdrops) ---------- */
+  --pastel-lavender: #f2e8eb;
+  --pastel-peach: #f8e9e3;
+  --pastel-sage: #ede8e6;
+  --pastel-sky: #f0e8ed;
+  --pastel-rose: #f7e3e7;
+
+  /* Photo backdrops: clean neutral so photos sit on a calm surface */
+  --media-bg: #f3eaec;
+  --media-border: transparent;
 
   /* ---------- Spacing (4px grid) ---------- */
   --space-1: 0.25rem; /* 4  */
@@ -105,10 +110,10 @@
   --md-sys-motion-duration-medium4: 400ms;
   --md-sys-motion-duration-long2: 400ms;
 
-  /* ---------- Elevation (neutral, restrained — no coloured halo) ---------- */
-  --md-sys-elevation-1: 0 1px 2px rgba(30, 28, 23, 0.08), 0 1px 3px rgba(30, 28, 23, 0.05);
-  --md-sys-elevation-2: 0 2px 4px rgba(30, 28, 23, 0.08), 0 8px 20px -8px rgba(30, 28, 23, 0.14);
-  --md-sys-elevation-3: 0 4px 10px rgba(30, 28, 23, 0.08), 0 18px 36px -14px rgba(30, 28, 23, 0.2);
+  /* ---------- Elevation (soft, burgundy-tinted, restrained) ---------- */
+  --md-sys-elevation-1: 0 1px 2px rgba(60, 22, 32, 0.07), 0 1px 3px rgba(60, 22, 32, 0.04);
+  --md-sys-elevation-2: 0 2px 4px rgba(60, 22, 32, 0.07), 0 8px 20px -8px rgba(60, 22, 32, 0.12);
+  --md-sys-elevation-3: 0 4px 10px rgba(60, 22, 32, 0.08), 0 18px 36px -14px rgba(60, 22, 32, 0.18);
   --z-base: 0;
   --z-sticky: 10;
   --z-overlay: 100;
@@ -153,62 +158,62 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --md-sys-color-primary: #d9bc8c;
-  --md-sys-color-on-primary: #2a1f0c;
-  --md-sys-color-primary-container: #3b2f1a;
-  --md-sys-color-on-primary-container: #f3e3c6;
+  --md-sys-color-primary: #e7a4b1;
+  --md-sys-color-on-primary: #480d1c;
+  --md-sys-color-primary-container: #5a1527;
+  --md-sys-color-on-primary-container: #ffd9e1;
 
-  --md-sys-color-secondary: #c9b28a;
-  --md-sys-color-on-secondary: #2a2214;
-  --md-sys-color-secondary-container: #3a3122;
-  --md-sys-color-on-secondary-container: #efe3cc;
+  --md-sys-color-secondary: #d5a2ac;
+  --md-sys-color-on-secondary: #3e131d;
+  --md-sys-color-secondary-container: #45202a;
+  --md-sys-color-on-secondary-container: #f9dde3;
 
-  --md-sys-color-tertiary: #e3b6a6;
-  --md-sys-color-on-tertiary: #45201a;
-  --md-sys-color-tertiary-container: #5b2f26;
-  --md-sys-color-on-tertiary-container: #f9ddd4;
+  --md-sys-color-tertiary: #e3a8bd;
+  --md-sys-color-on-tertiary: #48122a;
+  --md-sys-color-tertiary-container: #5a1c36;
+  --md-sys-color-on-tertiary-container: #fbdbe7;
 
   --md-sys-color-error: #ffb4ab;
   --md-sys-color-on-error: #690005;
   --md-sys-color-error-container: #93000a;
   --md-sys-color-on-error-container: #ffdad6;
 
-  --md-sys-color-background: #12100c;
-  --md-sys-color-on-background: #f3ede1;
-  --md-sys-color-surface: #12100c;
-  --md-sys-color-on-surface: #f3ede1;
-  --md-sys-color-surface-variant: #2c271f;
-  --md-sys-color-on-surface-variant: #c9c0ad;
+  --md-sys-color-background: #150f11;
+  --md-sys-color-on-background: #f4e8ea;
+  --md-sys-color-surface: #150f11;
+  --md-sys-color-on-surface: #f4e8ea;
+  --md-sys-color-surface-variant: #2e2427;
+  --md-sys-color-on-surface-variant: #cbb9bd;
 
-  --md-sys-color-surface-dim: #12100c;
-  --md-sys-color-surface-bright: #322d24;
-  --md-sys-color-surface-container-lowest: #0c0a07;
-  --md-sys-color-surface-container-low: #1a1712;
-  --md-sys-color-surface-container: #201c16;
-  --md-sys-color-surface-container-high: #2a251d;
-  --md-sys-color-surface-container-highest: #342e24;
+  --md-sys-color-surface-dim: #150f11;
+  --md-sys-color-surface-bright: #352a2d;
+  --md-sys-color-surface-container-lowest: #100b0d;
+  --md-sys-color-surface-container-low: #1d1518;
+  --md-sys-color-surface-container: #241b1e;
+  --md-sys-color-surface-container-high: #2e2327;
+  --md-sys-color-surface-container-highest: #392d31;
 
-  --md-sys-color-outline: #978f7f;
-  --md-sys-color-outline-variant: #3a352c;
+  --md-sys-color-outline: #9c878c;
+  --md-sys-color-outline-variant: #3a2d31;
   --md-sys-color-shadow: #000000;
   --md-sys-color-scrim: #000000;
 
-  --md-sys-color-inverse-surface: #f3ede1;
-  --md-sys-color-inverse-on-surface: #201c16;
-  --md-sys-color-inverse-primary: #1f3d33;
+  --md-sys-color-inverse-surface: #f4e8ea;
+  --md-sys-color-inverse-on-surface: #241b1e;
+  --md-sys-color-inverse-primary: #7a1e33;
 
   --color-rating: #e0b552;
 
-  --pastel-lavender: #2a251d;
-  --pastel-peach: #2e2620;
-  --pastel-sage: #222a25;
-  --pastel-sky: #1f2524;
-  --pastel-rose: #2f2422;
+  --pastel-lavender: #2c2226;
+  --pastel-peach: #302125;
+  --pastel-sage: #292326;
+  --pastel-sky: #2a2126;
+  --pastel-rose: #33202a;
 
-  --media-bg: #221e18;
-  --media-border: rgba(243, 237, 225, 0.1);
+  --media-bg: #241b1e;
+  --media-border: transparent;
 
-  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
-  --md-sys-elevation-2: 0 2px 4px rgba(0, 0, 0, 0.4), 0 8px 20px -8px rgba(0, 0, 0, 0.5);
-  --md-sys-elevation-3: 0 4px 10px rgba(0, 0, 0, 0.45), 0 18px 36px -14px rgba(0, 0, 0, 0.6);
+  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.32);
+  --md-sys-elevation-2: 0 2px 4px rgba(0, 0, 0, 0.45), 0 8px 20px -8px rgba(0, 0, 0, 0.55);
+  --md-sys-elevation-3: 0 4px 10px rgba(0, 0, 0, 0.5), 0 18px 36px -14px rgba(0, 0, 0, 0.65);
 }

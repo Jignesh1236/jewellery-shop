@@ -12,7 +12,7 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--md-sys-shape-corner-lg);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 0;
   background: var(--media-bg);
 }
 
@@ -61,7 +61,7 @@
   width: 4.5rem;
   height: 4.5rem;
   padding: 2px;
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-sm);
   background: var(--media-bg);
   overflow: hidden;

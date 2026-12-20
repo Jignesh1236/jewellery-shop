@@ -7,7 +7,7 @@
   gap: var(--space-3);
   margin-top: var(--space-7);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .pagination__range {

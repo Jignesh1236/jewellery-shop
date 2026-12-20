@@ -24,7 +24,7 @@
   top: 18px; /* panel padding 12px + (56 - 44) / 2 */
   inset-inline-end: 12px;
   background: var(--md-sys-color-surface-container);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 0;
   color: var(--md-sys-color-on-surface);
 }
 
@@ -59,11 +59,11 @@
   width: 100%;
   min-height: 3.5rem;
   padding: 12px 48px; /* both sides clear the search icon and the clear button */
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-full);
-  background: var(--md-sys-color-surface-container-lowest);
+  background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
-  transition: border-color 150ms var(--md-sys-motion-easing-standard);
+  transition: background-color 150ms var(--md-sys-motion-easing-standard);
 }
 
 /* In-field clear button (appears only when the query is non-empty). */
@@ -87,6 +87,7 @@
 .search-panel__input:focus-visible {
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: -2px;
+  background: var(--md-sys-color-surface-container-lowest);
 }
 
 .search-panel__input::-webkit-search-cancel-button,

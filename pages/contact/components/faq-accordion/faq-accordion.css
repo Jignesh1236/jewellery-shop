@@ -11,11 +11,11 @@
 }
 
 .faq__list {
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .faq__item {
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  border-bottom: 0;
 }
 
 .faq__question {

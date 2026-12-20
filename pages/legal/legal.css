@@ -12,7 +12,7 @@
 
 .legal__section {
   padding-block: var(--space-5);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .legal__section:first-child {
@@ -73,7 +73,7 @@
   gap: var(--space-2) var(--space-5);
   margin-top: var(--space-6);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .legal__related a {

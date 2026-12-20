@@ -12,7 +12,7 @@
 
 .checkout-fieldset + .checkout-fieldset {
   padding-top: var(--space-6);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .checkout-fieldset__legend {

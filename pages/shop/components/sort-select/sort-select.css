@@ -34,9 +34,9 @@
   width: 100%;
   max-width: 100%;
   padding: 0 2.5rem 0 1rem;
-  border: 1px solid var(--md-sys-color-outline);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-full);
-  background: var(--md-sys-color-surface-container-lowest);
+  background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
   font-family: var(--font-body);
   font-size: 0.875rem;
@@ -51,14 +51,13 @@
 
 @media (hover: hover) {
   .sort-select__input:hover {
-    border-color: var(--md-sys-color-on-surface-variant);
+    background: var(--md-sys-color-surface-container-high);
   }
 }
 
 .sort-select__input:focus-visible {
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: 2px;
-  border-color: var(--md-sys-color-primary);
 }
 
 .sort-select__chevron {

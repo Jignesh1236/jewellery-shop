@@ -65,7 +65,7 @@
   margin: 0;
   padding: var(--space-4) 0 0;
   border: 0;
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .filter-group:first-of-type {

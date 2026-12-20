@@ -2,7 +2,7 @@
 
 .about-craft {
   background: var(--md-sys-color-surface-container-low);
-  border-block: 1px solid var(--md-sys-color-outline-variant);
+  border-block: 0;
 }
 
 .about-craft__grid {
@@ -39,7 +39,7 @@
   flex-direction: column;
   gap: 0.125rem;
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-md);
   background: var(--md-sys-color-surface-container-lowest);
   color: var(--md-sys-color-on-surface);
@@ -78,7 +78,7 @@
   grid-template-columns: 2.25rem minmax(0, 1fr);
   gap: var(--space-3);
   padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  border-bottom: 0;
 }
 
 .about-craft__step:last-child {

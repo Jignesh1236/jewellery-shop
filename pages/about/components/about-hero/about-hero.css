@@ -18,7 +18,7 @@
 
 .about-hero__title em {
   color: var(--md-sys-color-secondary);
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
 }
 
@@ -40,7 +40,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 0;
 }
 
 .about-hero__facts dt {

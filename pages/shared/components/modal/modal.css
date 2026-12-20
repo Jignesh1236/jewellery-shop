@@ -94,7 +94,7 @@ html.modal-open body {
 .modal--center .modal__panel {
   width: min(100%, 32rem);
   max-height: min(88dvh, 48rem);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-xl);
   transform: translateY(12px) scale(0.98);
 }
@@ -142,7 +142,7 @@ html.modal-open body {
   width: min(100%, 40rem);
   margin-top: min(6vh, 3rem);
   max-height: min(82dvh, 44rem);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 0;
   border-radius: var(--md-sys-shape-corner-xl);
   transform: translateY(-14px) scale(0.98);
 }
