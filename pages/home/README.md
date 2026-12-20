@@ -7,7 +7,7 @@
 
 | Folder | Role | Notes |
 | --- | --- | --- |
-| `hero-banner/` | Full-width hero: headline, subcopy, primary + secondary CTA, visual/3D background | One primary CTA; static/reduced-motion fallback; image or canvas has accessible description |
+| `hero-banner/` | Editorial hero: headline, subcopy, primary + secondary CTA, rating proof, arched portrait with a linked bestseller card | One primary CTA; hero image gets `fetchpriority="high"` and has an alt description |
 | `category-grid/` | Responsive grid of top categories (image, name, item count) | `auto-fit` grid; links to `/shop?category=…`; 2 cols compact → 4 cols expanded |
 | `featured-products/` | Featured / best-seller shelf | Composes shared `product-card` + `price-tag` + `rating-stars`; horizontally scrollable on compact, grid on expanded; "View all" link |
 | `promo-banner/` | Time-boxed offer / seasonal sale callout with countdown or CTA | Text must state the offer without relying on color; dismissible if intrusive |

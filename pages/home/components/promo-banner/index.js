@@ -97,7 +97,6 @@ export function createPromoBanner() {
             alt=""
             width="900"
             height="900"
-            loading="lazy"
             decoding="async" />
         </div>
 

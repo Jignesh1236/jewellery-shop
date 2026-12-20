@@ -3,7 +3,7 @@ import { icon } from '@/lib/icons.js';
 import { asset } from '@/lib/base.js';
 import { renderRatingStars } from '@pages/shared/components/rating-stars/index.js';
 
-/** Home hero: editorial headline + portrait photography, CTAs and trust bar. */
+/** Home hero: editorial headline + arched portrait, CTAs, rating proof and a linked bestseller card. */
 export function createHeroBanner() {
   const section = document.createElement('section');
   section.className = 'hero';
@@ -14,7 +14,7 @@ export function createHeroBanner() {
         <p class="eyebrow">Fine jewellery · New York atelier</p>
         <h1 class="hero__title md-display-large" id="hero-title">
           Pieces made
-          <em class="hero__title-accent">to be kept.</em>
+          <span class="hero__title-accent">to be kept.</span>
         </h1>
         <p class="hero__copy md-body-large">
           Recycled 18k gold, hand-matched pearls and lab-grown diamonds — set by
@@ -27,6 +27,10 @@ export function createHeroBanner() {
           </a>
           <a class="btn btn--outlined btn--lg" href="/about">Our story</a>
         </div>
+        <p class="hero__proof">
+          ${renderRatingStars(4.8, 620)}
+          <span class="hero__proof-text">Loved by 2,400+ clients</span>
+        </p>
       </div>
 
       <div class="hero__visual" data-reveal data-reveal-delay="1">
@@ -44,20 +48,18 @@ export function createHeroBanner() {
           </div>
         </figure>
 
-        <div class="hero__chip hero__chip--rating">
-          ${renderRatingStars(4.8, 620)}
-          <span class="hero__chip-sub md-body-small">Loved by 2,400+ clients</span>
-        </div>
-
-        <div class="hero__chip hero__chip--product">
-          <span class="hero__chip-thumb">
-            <img src="${asset('/images/products/vera-solitaire-ring-1.webp')}" alt="" width="56" height="56" loading="lazy" decoding="async" />
+        <a class="hero__product" href="/product/vera-solitaire-ring">
+          <span class="hero__product-thumb">
+            <img src="${asset('/images/products/vera-solitaire-ring-1.webp')}" alt="" width="56" height="56" decoding="async" />
           </span>
-          <span class="hero__chip-text">
-            <span class="md-title-small">Vera Solitaire Ring</span>
-            <span class="hero__chip-sub md-body-small">$1,480 · Bestseller</span>
+          <span class="hero__product-text">
+            <span class="hero__product-name md-title-small">Vera Solitaire Ring</span>
+            <span class="hero__product-meta md-body-small">$1,480 · Bestseller</span>
           </span>
-        </div>
+          <span class="hero__product-go" aria-hidden="true">
+            ${icon('arrowRight', { size: 16 })}
+          </span>
+        </a>
       </div>
     </div>`;
   return section;
