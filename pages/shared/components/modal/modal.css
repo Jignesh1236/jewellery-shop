@@ -1,4 +1,5 @@
-/* Modal primitive — center dialog, side sheets, drawers, top sheet */
+/* Modal primitive — center dialog, side sheets, drawers, top sheet.
+   Quiet editorial surfaces: 28px panels, neutral elevation, soft scrim. */
 
 html.modal-open,
 html.modal-open body {
@@ -21,11 +22,11 @@ html.modal-open body {
   inset: 0;
   background: var(--md-sys-color-scrim);
   opacity: 0;
-  transition: opacity 220ms var(--md-sys-motion-easing-standard);
+  transition: opacity 260ms var(--md-sys-motion-easing-standard);
 }
 
 .modal.is-open .modal__scrim {
-  opacity: 0.32;
+  opacity: 0.5;
 }
 
 .modal__panel {
@@ -33,12 +34,12 @@ html.modal-open body {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  background: var(--md-sys-color-surface-container-high);
+  background: var(--md-sys-color-surface-container-low);
   color: var(--md-sys-color-on-surface);
   box-shadow: var(--md-sys-elevation-3);
   opacity: 0;
   transition:
-    transform 300ms var(--md-sys-motion-easing-emphasized-decelerate),
+    transform 260ms var(--md-sys-motion-easing-emphasized-decelerate),
     opacity 180ms linear;
   outline: none;
 }
@@ -57,24 +58,43 @@ html.modal-open body {
   overscroll-behavior: contain;
 }
 
+/* 44px visual + 2px hit area = 48px target, 10px from top/end corner */
 .modal__close {
   position: absolute;
   top: 10px;
   inset-inline-end: 10px;
   z-index: 2;
   color: var(--md-sys-color-on-surface-variant);
+  background: transparent;
+  transition:
+    background-color var(--md-sys-motion-duration-short3)
+      var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+@media (hover: hover) {
+  .modal__close:hover {
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+.modal__close:focus-visible {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
 }
 
 /* ---- Center dialog ---- */
 .modal--center {
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: var(--space-4);
 }
 
 .modal--center .modal__panel {
   width: min(100%, 32rem);
   max-height: min(88dvh, 48rem);
+  border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-xl);
   transform: translateY(12px) scale(0.98);
 }
@@ -115,13 +135,20 @@ html.modal-open body {
 .modal--top {
   align-items: flex-start;
   justify-content: center;
-  padding: max(12px, env(safe-area-inset-top)) 16px 16px;
+  padding: max(12px, env(safe-area-inset-top)) var(--space-4) var(--space-4);
 }
 
 .modal--top .modal__panel {
   width: min(100%, 40rem);
   margin-top: min(6vh, 3rem);
   max-height: min(82dvh, 44rem);
+  border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-xl);
   transform: translateY(-14px) scale(0.98);
+}
+
+@media (min-width: 600px) {
+  .modal--top {
+    padding: max(16px, env(safe-area-inset-top)) var(--space-5) var(--space-5);
+  }
 }

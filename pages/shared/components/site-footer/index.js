@@ -6,42 +6,42 @@ const COLUMNS = [
     id: 'shop',
     title: 'Shop',
     links: [
-      { label: 'All products', href: '/shop' },
-      { label: 'Audio', href: '/shop?category=audio' },
-      { label: 'Wearables', href: '/shop?category=wearables' },
-      { label: 'Home', href: '/shop?category=home' },
-      { label: 'Accessories', href: '/shop?category=accessories' },
+      { label: 'All jewellery', href: '/shop' },
+      { label: 'Rings', href: '/shop?category=rings' },
+      { label: 'Necklaces', href: '/shop?category=necklaces' },
+      { label: 'Earrings', href: '/shop?category=earrings' },
+      { label: 'Bracelets', href: '/shop?category=bracelets' },
     ],
   },
   {
-    id: 'support',
-    title: 'Support',
+    id: 'care',
+    title: 'Client care',
     links: [
       { label: 'Contact us', href: '/contact' },
-      { label: 'Shipping & returns', href: '/contact#shipping' },
       { label: 'FAQs', href: '/contact#faq' },
+      { label: 'Shipping & returns', href: '/contact#shipping' },
       { label: 'Track your order', href: '/account' },
     ],
   },
   {
-    id: 'company',
-    title: 'Company',
+    id: 'maison',
+    title: 'The maison',
     links: [
-      { label: 'About us', href: '/about' },
-      { label: 'Our story', href: '/about#story' },
-      { label: 'Careers', href: '/about#team' },
-      { label: 'Store locator', href: '/contact' },
+      { label: 'Our story', href: '/about' },
+      { label: 'Our craft', href: '/about#craft' },
+      { label: 'Wishlist', href: '/wishlist' },
+      { label: 'Sign in', href: '/login' },
     ],
   },
 ];
 
 const SOCIALS = [
   { name: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/' },
-  { name: 'X', icon: 'x', href: 'https://x.com/' },
+  { name: 'Pinterest', icon: 'pinterest', href: 'https://www.pinterest.com/' },
   { name: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/' },
 ];
 
-const PAYMENTS = ['Visa', 'Mastercard', 'Amex', 'PayPal', 'UPI'];
+const PAYMENTS = ['Visa', 'Mastercard', 'Amex', 'PayPal', 'Apple Pay'];
 
 /** Global site footer. @returns {HTMLElement} */
 export function createSiteFooter() {
@@ -51,18 +51,18 @@ export function createSiteFooter() {
     <div class="container">
       <div class="site-footer__top">
         <div class="site-footer__brand">
-          <a class="brand" href="/" aria-label="Lumen — home">
+          <a class="brand" href="/" aria-label="Auréa — home">
             ${brandMark(true)}
           </a>
           <p class="site-footer__tagline md-body-medium">
-            Thoughtfully designed everyday essentials for your home, desk and
-            everywhere in between.
+            Fine jewellery in recycled 18k gold, hand-matched pearls and lab-grown
+            diamonds — made in small batches, made to be kept.
           </p>
           <ul class="site-footer__social" aria-label="Social media">
             ${SOCIALS.map(
               (social) => `
               <li>
-                <a class="icon-btn" href="${social.href}" target="_blank" rel="noopener noreferrer" aria-label="Lumen on ${social.name}">
+                <a class="icon-btn" href="${social.href}" target="_blank" rel="noopener noreferrer" aria-label="Auréa on ${social.name}">
                   ${icon(social.icon, { size: 20 })}
                 </a>
               </li>`,
@@ -87,7 +87,7 @@ export function createSiteFooter() {
       </div>
 
       <div class="site-footer__bottom">
-        <p class="site-footer__copy md-body-small">© 2026 Lumen Goods Co. All rights reserved.</p>
+        <p class="site-footer__copy md-body-small">© 2026 Auréa Fine Jewellery. All rights reserved.</p>
         <ul class="site-footer__legal" aria-label="Legal">
           <li><a class="site-footer__legal-link md-body-small" href="/privacy">Privacy</a></li>
           <li><a class="site-footer__legal-link md-body-small" href="/terms">Terms</a></li>

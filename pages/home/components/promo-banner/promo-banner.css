@@ -1,7 +1,7 @@
-/* Sale callout with countdown (home) */
+/* Atelier offer — deep emerald panel with photo and countdown */
 
 .promo {
-  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: clamp(1rem, 3vw, 2rem);
 }
 
 .promo[hidden] {
@@ -12,193 +12,141 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  padding: 28px 20px 24px;
-  border-radius: var(--md-sys-shape-corner-xl);
-  background:
-    radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--md-sys-color-tertiary) 55%, transparent) 0%, transparent 60%),
-    linear-gradient(125deg, var(--md-sys-color-primary) 0%, color-mix(in srgb, var(--md-sys-color-primary) 62%, var(--md-sys-color-tertiary)) 100%);
-  color: var(--md-sys-color-on-primary);
   overflow: hidden;
-  isolation: isolate;
+  border-radius: var(--md-sys-shape-corner-xl);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
 }
 
-/* Soft decorative rings */
-.promo__panel::before,
-.promo__panel::after {
-  content: '';
+.promo__dismiss {
   position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  border: 1.5px solid color-mix(in srgb, var(--md-sys-color-on-primary) 18%, transparent);
-  pointer-events: none;
+  top: var(--space-3);
+  inset-inline-end: var(--space-3);
+  z-index: 2;
+  color: inherit;
 }
 
-.promo__panel::before {
-  width: 22rem;
-  height: 22rem;
-  top: -9rem;
-  inset-inline-end: -6rem;
-}
-
-.promo__panel::after {
-  width: 14rem;
-  height: 14rem;
-  bottom: -7rem;
-  inset-inline-start: 30%;
-  border-style: dashed;
-}
-
-@media (min-width: 840px) {
-  .promo__panel {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    align-items: center;
-    gap: 40px;
-    padding: 40px 48px;
+@media (hover: hover) {
+  .promo__dismiss:hover {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    color: inherit;
   }
 }
 
+.promo__media {
+  display: none;
+}
+
+.promo__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .promo__content {
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  padding-inline-end: clamp(3rem, 6vw, 4rem);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
-  min-width: 0;
+  gap: var(--space-3);
 }
 
 .promo__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px 5px 10px;
-  border-radius: var(--md-sys-shape-corner-full);
-  background: color-mix(in srgb, var(--md-sys-color-on-primary) 14%, transparent);
-  color: inherit;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  gap: 0.4rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  padding-inline-end: 44px; /* keeps clear of the dismiss button on compact */
-}
-
-@media (min-width: 840px) {
-  .promo__eyebrow {
-    padding-inline-end: 12px;
-  }
+  font-size: 0.6875rem;
+  opacity: 0.9;
 }
 
 .promo__title {
+  max-width: 28ch;
   color: inherit;
-  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
-  line-height: 1.16;
-  letter-spacing: -0.015em;
+}
+
+.promo__code {
+  display: inline-block;
+  padding: 0 0.4em;
+  border: 1px dashed currentColor;
+  border-radius: var(--md-sys-shape-corner-sm);
+  font-family: var(--font-body);
+  font-size: 0.72em;
   font-weight: 500;
-  text-wrap: balance;
+  letter-spacing: 0.12em;
+  vertical-align: middle;
 }
 
 .promo__copy {
-  max-width: 46ch;
-  color: color-mix(in srgb, var(--md-sys-color-on-primary) 86%, transparent);
+  max-width: 44ch;
+  opacity: 0.88;
 }
 
-.promo__cta {
-  --btn-container: var(--md-sys-color-surface-container-lowest);
-  --btn-label: var(--md-sys-color-on-surface);
-  margin-top: 8px;
+.promo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-3);
 }
-
-@media (hover: hover) {
-  .promo__cta:hover {
-    --btn-container: var(--md-sys-color-surface-container-low);
-    box-shadow: var(--md-sys-elevation-2);
-  }
-}
-
-.promo__dismiss {
-  position: absolute;
-  top: 12px;
-  inset-inline-end: 12px;
-  z-index: 2;
-  color: var(--md-sys-color-on-primary);
-}
-
-@media (hover: hover) {
-  .promo__dismiss:hover {
-    background: color-mix(in srgb, var(--md-sys-color-on-primary) 14%, transparent);
-    color: var(--md-sys-color-on-primary);
-  }
-}
-
-.promo__dismiss:focus-visible {
-  outline-color: var(--md-sys-color-on-primary);
-  background: color-mix(in srgb, var(--md-sys-color-on-primary) 14%, transparent);
-}
-
-/* ---- Timer ---- */
 
 .promo__timer {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
-@media (min-width: 840px) {
-  .promo__timer {
-    align-items: flex-end;
-  }
+  gap: 4px;
 }
 
 .promo__timer-label {
-  color: color-mix(in srgb, var(--md-sys-color-on-primary) 86%, transparent);
+  opacity: 0.75;
   text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.14em;
+  font-size: 0.6875rem;
 }
 
 .promo__clock {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  width: 100%;
-  max-width: 23rem;
-}
-
-@media (min-width: 600px) {
-  .promo__clock {
-    gap: 8px;
-  }
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .promo__unit {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 10px 4px 8px;
-  border-radius: var(--md-sys-shape-corner-md);
-  background: color-mix(in srgb, var(--md-sys-color-on-primary) 13%, transparent);
-  border: 1px solid color-mix(in srgb, var(--md-sys-color-on-primary) 20%, transparent);
-  color: inherit;
+  min-width: 2.25rem;
 }
 
 .promo__num {
-  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
-  line-height: 1.1;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1;
 }
 
 .promo__unit-label {
-  font-size: 0.6875rem;
-  line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.85;
+  opacity: 0.7;
 }
 
 .promo__colon {
-  display: none;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+@media (min-width: 900px) {
+  .promo__panel {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .promo__media {
+    display: block;
+    min-height: 100%;
+  }
 }

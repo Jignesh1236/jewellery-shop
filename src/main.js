@@ -1,14 +1,14 @@
 import '@/styles/tokens.css';
 import '@/styles/base.css';
+import '@/styles/motion.css';
 
 import { initTheme } from '@/lib/theme.js';
-import { renderHomePage } from '@pages/home/index.js';
+import { initRouter, navigate, normalizeUrl } from '@/router.js';
 import { createSiteHeader } from '@pages/shared/components/site-header/index.js';
 import { createSiteFooter } from '@pages/shared/components/site-footer/index.js';
 import { createMobileNav } from '@pages/shared/components/mobile-nav/index.js';
 import { createCartDrawer } from '@pages/shared/components/cart-drawer/index.js';
 import { createSearchOverlay } from '@pages/shared/components/search-overlay/index.js';
-import { showToast } from '@pages/shared/components/toast/index.js';
 
 initTheme();
 
@@ -36,40 +36,15 @@ const main = document.createElement('main');
 main.id = 'main';
 main.className = 'site-main';
 main.tabIndex = -1;
-main.append(renderHomePage());
 
 const footer = createSiteFooter();
 
 app.append(skipLink, header, main, footer);
 
 // Toasts / drawers can ask to open the cart from anywhere.
-document.addEventListener('lumen:open-cart', () => cartDrawer.open());
+document.addEventListener('aurea:open-cart', () => cartDrawer.open());
 
-// ---- Unbuilt routes → "coming soon" toast ----
-// The home page is the only implemented route. Internal links to other
-// pages are intercepted so the demo never lands on a dead URL.
-const PAGE_NAMES = {
-  '/shop': 'Shop',
-  '/cart': 'Cart',
-  '/checkout': 'Checkout',
-  '/account': 'Account',
-  '/wishlist': 'Wishlist',
-  '/about': 'About',
-  '/contact': 'Contact',
-  '/login': 'Sign in',
-  '/register': 'Create account',
-  '/privacy': 'Privacy policy',
-  '/terms': 'Terms of service',
-  '/cookies': 'Cookie policy',
-};
-
-function nameForPath(pathname) {
-  if (PAGE_NAMES[pathname]) return PAGE_NAMES[pathname];
-  if (pathname.startsWith('/product/')) return 'Product page';
-  if (pathname.startsWith('/order/')) return 'Order confirmation';
-  return 'This page';
-}
-
+// ---- Client-side navigation: intercept same-origin link clicks ----
 document.addEventListener('click', (event) => {
   if (event.defaultPrevented || event.button !== 0) return;
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -78,23 +53,28 @@ document.addEventListener('click', (event) => {
   if (!link) return;
   if (link.hasAttribute('download')) return;
   if (link.target && link.target !== '_self') return;
+  if (link.dataset.native !== undefined) return;
 
   let url;
   try {
-    url = new URL(link.href, window.location.href);
+    url = normalizeUrl(link.href);
   } catch {
     return;
   }
   if (url.origin !== window.location.origin) return;
 
-  // Same-page fragment links work natively.
-  const samePage = url.pathname === window.location.pathname;
-  if (samePage && url.search === window.location.search && url.hash) return;
-
-  const isHome = url.pathname === '/' || url.pathname === '/index.html';
-  if (isHome && !url.search && !url.hash) return;
-
+  // Same page (including fragment-only links) → let the browser handle it.
+  const current = normalizeUrl(window.location.href);
+  if (url.pathname === current.pathname && url.search === current.search) return;
+  // Plain anchor links on the current page where only the hash differs but the
+  // link was written as `#foo` are already handled above; here we navigate.
   event.preventDefault();
-  const name = nameForPath(url.pathname);
-  showToast(`${name} is coming soon — this demo only includes the home page.`);
+  navigate(url);
 });
+
+// Close transient overlays whenever the route changes.
+document.addEventListener('aurea:route-changed', () => {
+  if (cartDrawer.isOpen) cartDrawer.close?.();
+});
+
+initRouter(main);

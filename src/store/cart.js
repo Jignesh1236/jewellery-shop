@@ -1,12 +1,18 @@
 /**
- * Cart store — single source of truth for cart items.
+ * Cart store — single source of truth for cart lines.
+ * A line is identified by product id + chosen option (e.g. ring size).
  * Persists to localStorage, notifies subscribers, syncs across tabs.
  */
 import { getProduct } from '@/data/products.js';
 
-const STORAGE_KEY = 'lumen.cart.v1';
+const STORAGE_KEY = 'aurea.cart.v1';
 const MAX_QTY = 99;
 const listeners = new Set();
+
+/** Stable line key for a product + option pair. */
+export function lineKey(id, option = '') {
+  return option ? `${id}::${option}` : id;
+}
 
 function sanitize(raw) {
   if (!Array.isArray(raw)) return [];
@@ -19,7 +25,11 @@ function sanitize(raw) {
         item.qty > 0 &&
         getProduct(item.id),
     )
-    .map((item) => ({ id: item.id, qty: Math.min(MAX_QTY, Math.floor(item.qty)) }));
+    .map((item) => ({
+      id: item.id,
+      qty: Math.min(MAX_QTY, Math.floor(item.qty)),
+      option: typeof item.option === 'string' ? item.option : '',
+    }));
 }
 
 function load() {
@@ -46,7 +56,10 @@ function notify() {
   listeners.forEach((fn) => fn(snapshot));
 }
 
-/** @param {(cart: Array<{product: object, qty: number}>) => void} fn */
+/**
+ * Subscribe to cart changes.
+ * @param {(lines: Array<{key: string, product: object, qty: number, option: string}>) => void} fn
+ */
 export function onCartChange(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
@@ -54,7 +67,12 @@ export function onCartChange(fn) {
 
 /** Cart lines joined with product data. */
 export function getCart() {
-  return items.map(({ id, qty }) => ({ product: getProduct(id), qty }));
+  return items.map(({ id, qty, option }) => ({
+    key: lineKey(id, option),
+    product: getProduct(id),
+    qty,
+    option,
+  }));
 }
 
 export function getCartCount() {
@@ -65,34 +83,41 @@ export function getCartSubtotal() {
   return getCart().reduce((total, { product, qty }) => total + product.price * qty, 0);
 }
 
-export function addToCart(id, qty = 1) {
+/** Add a product (optionally with a chosen variant such as a ring size). */
+export function addToCart(id, qty = 1, option = '') {
   if (!getProduct(id)) return;
   const amount = Math.max(1, Math.min(MAX_QTY, Math.floor(qty)));
-  const existing = items.find((item) => item.id === id);
+  const cleanOption = typeof option === 'string' ? option.trim() : '';
+  const existing = items.find((item) => item.id === id && item.option === cleanOption);
   if (existing) {
     existing.qty = Math.min(MAX_QTY, existing.qty + amount);
   } else {
-    items.push({ id, qty: amount });
+    items.push({ id, qty: amount, option: cleanOption });
   }
   notify();
 }
 
-export function setQty(id, qty) {
+/** Update quantity for a cart line (key from getCart(); product id also accepted). */
+export function setQty(key, qty) {
   const next = Math.floor(qty);
   if (!Number.isFinite(next)) return;
   if (next <= 0) {
-    removeFromCart(id);
+    removeFromCart(key);
     return;
   }
-  const existing = items.find((item) => item.id === id);
+  const existing = items.find((item) => lineKey(item.id, item.option) === key) ??
+    items.find((item) => item.id === key);
   if (!existing) return;
   existing.qty = Math.min(MAX_QTY, next);
   notify();
 }
 
-export function removeFromCart(id) {
+/** Remove a cart line (key from getCart(); product id also accepted). */
+export function removeFromCart(key) {
   const before = items.length;
-  items = items.filter((item) => item.id !== id);
+  items = items.filter(
+    (item) => lineKey(item.id, item.option) !== key && item.id !== key,
+  );
   if (items.length !== before) notify();
 }
 

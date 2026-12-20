@@ -1,25 +1,30 @@
 import './search-overlay.css';
 import { icon } from '@/lib/icons.js';
 import { getProduct, PRODUCTS } from '@/data/products.js';
-import { productArt } from '@/lib/product-art.js';
 import { createModal } from '@pages/shared/components/modal/index.js';
 import { formatPrice } from '@pages/shared/components/price-tag/index.js';
 import { addToCart } from '@/store/cart.js';
 import { showToast } from '@pages/shared/components/toast/index.js';
 
-const TRENDING = ['atlas-headphones', 'halo-desk-lamp', 'slate-keyboard', 'drift-speaker'];
+const TRENDING = ['vera-solitaire-ring', 'perla-strand-necklace', 'dune-huggie-hoops', 'ariadne-pearl-bracelet'];
+
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 function resultTemplate(product) {
+  const alt = esc(product.gallery?.[0]?.alt || product.name);
   return `
     <li class="search-result">
-      <a class="search-result__main" href="/product/${product.slug}">
-        <span class="search-result__thumb product-art-bg--${product.bg}">${productArt(product.art)}</span>
+      <a class="search-result__main" href="/product/${esc(product.slug)}">
+        <span class="search-result__thumb">
+          <img src="${esc(product.image)}" alt="${alt}" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="search-result__text">
-          <span class="search-result__name md-title-small">${product.name}</span>
-          <span class="search-result__meta md-body-small">${product.categoryLabel} · ${formatPrice(product.price)}</span>
+          <span class="search-result__name md-title-small">${esc(product.name)}</span>
+          <span class="search-result__meta md-body-small">${esc(product.categoryLabel)} · ${formatPrice(product.price)}</span>
         </span>
       </a>
-      <button class="icon-btn icon-btn--sm search-result__add" type="button" data-add="${product.id}" aria-label="Add ${product.name} to cart">
+      <button class="icon-btn icon-btn--sm search-result__add" type="button" data-add="${esc(product.id)}" aria-label="Add ${esc(product.name)} to bag">
         ${icon('plus', { size: 18 })}
       </button>
     </li>`;
@@ -32,12 +37,12 @@ export function createSearchOverlay() {
   content.innerHTML = `
     <div class="search-panel__field">
       <span class="search-panel__icon">${icon('search', { size: 22 })}</span>
-      <label class="visually-hidden" for="site-search-input">Search products</label>
+      <label class="visually-hidden" for="site-search-input">Search jewellery</label>
       <input
         class="search-panel__input md-body-large"
         id="site-search-input"
         type="search"
-        placeholder="Search products…"
+        placeholder="Search rings, pearls, diamonds…"
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
@@ -52,7 +57,7 @@ export function createSearchOverlay() {
 
   const modal = createModal({
     variant: 'top',
-    label: 'Search products',
+    label: 'Search jewellery',
     className: 'search-panel-modal',
     content,
     onClose: () => {
@@ -71,16 +76,15 @@ export function createSearchOverlay() {
     const q = trimmed.toLowerCase();
     let list;
 
-    // The in-field clear “×” only appears once there is something to clear.
     clearBtn.hidden = input.value.length === 0;
 
     if (!q) {
       list = TRENDING.map(getProduct).filter(Boolean);
-      statusEl.textContent = 'Popular right now';
+      statusEl.textContent = 'Most loved pieces';
     } else {
       const tokens = q.split(/\s+/);
       list = PRODUCTS.filter((product) => {
-        const haystack = `${product.name} ${product.categoryLabel} ${product.blurb}`.toLowerCase();
+        const haystack = `${product.name} ${product.categoryLabel} ${product.blurb} ${product.material} ${product.collection}`.toLowerCase();
         return tokens.every((token) => haystack.includes(token));
       });
       statusEl.textContent = list.length
@@ -92,8 +96,8 @@ export function createSearchOverlay() {
       resultsEl.innerHTML = `
         <div class="search-panel__empty">
           <span class="search-panel__empty-icon">${icon('search', { size: 24 })}</span>
-          <p class="md-title-medium">No products found</p>
-          <p class="md-body-medium">Try a different name, or browse categories like Audio, Home or Wearables.</p>
+          <p class="md-title-medium">No pieces found</p>
+          <p class="md-body-medium">Try a different name, or browse categories like rings, necklaces, earrings or bracelets.</p>
         </div>`;
       return;
     }
@@ -115,15 +119,15 @@ export function createSearchOverlay() {
       const product = getProduct(addBtn.dataset.add);
       if (!product) return;
       addToCart(product.id, 1);
-      showToast(`${product.name} added to cart`);
+      showToast(`${product.name} added to your bag`);
       addBtn.classList.add('is-added');
       addBtn.innerHTML = icon('check', { size: 18 });
-      addBtn.setAttribute('aria-label', `${product.name} added to cart`);
+      addBtn.setAttribute('aria-label', `${product.name} added to bag`);
       setTimeout(() => {
         if (!addBtn.isConnected) return;
         addBtn.classList.remove('is-added');
         addBtn.innerHTML = icon('plus', { size: 18 });
-        addBtn.setAttribute('aria-label', `Add ${product.name} to cart`);
+        addBtn.setAttribute('aria-label', `Add ${product.name} to bag`);
       }, 1400);
       return;
     }

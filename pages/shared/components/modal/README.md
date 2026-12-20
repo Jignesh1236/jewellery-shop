@@ -26,7 +26,7 @@ modal.destroy();
 
 - `role="dialog"` + `aria-modal="true"` on the panel; close button (`aria-label="Close dialog"`) is injected automatically.
 - Scrim click and `Escape` close; `Tab` / `Shift+Tab` cycle inside the panel and never escape it.
-- Opening locks page scroll (`html.modal-open`), focuses `[data-autofocus]` → first focusable element → panel.
+- Opening locks page scroll (`html.modal-open`), focuses `[data-autofocus]` → first focusable element → panel, and dispatches `aurea:modal-opened` on `document` (the `toast` region listens for it to clear stale toasts).
 - Closing restores focus to the element that was focused before opening (unless `close({ restoreFocus: false })`).
 - Exit transition is 260ms; with `prefers-reduced-motion: reduce` the root hides immediately.
 - Elements marked `data-modal-close` also close the dialog.

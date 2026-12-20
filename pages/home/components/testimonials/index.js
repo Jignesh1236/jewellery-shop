@@ -14,7 +14,7 @@ function initials(name) {
 }
 
 /**
- * Customer quotes — static list, three columns from 840px, stacked below.
+ * Client quotes — three columns from 900px, stacked below.
  * @returns {HTMLElement}
  */
 export function createTestimonials(items = TESTIMONIALS) {
@@ -24,14 +24,14 @@ export function createTestimonials(items = TESTIMONIALS) {
 
   section.innerHTML = `
     <div class="container">
-      <div class="section__head">
+      <div class="testimonials__head">
         <div>
-          <p class="section__eyebrow md-label-large">Customer stories</p>
-          <h2 class="section__title md-headline-large" id="testimonials-title">Loved in thousands of homes</h2>
+          <p class="eyebrow">Client stories</p>
+          <h2 class="testimonials__title md-headline-large" id="testimonials-title">Kept, worn and loved</h2>
         </div>
         <p class="testimonials__summary md-body-medium">
           ${renderRatingStars(4.8)}
-          <span>Average from 2,400+ verified reviews</span>
+          <span>Average from 620+ verified reviews</span>
         </p>
       </div>
 
@@ -39,17 +39,17 @@ export function createTestimonials(items = TESTIMONIALS) {
         ${items
           .map(
             (item, index) => `
-          <li>
+          <li data-reveal data-reveal-delay="${Math.min(index, 3)}">
             <figure class="testimonial">
               <div class="testimonial__top">
                 ${renderRatingStars(item.rating)}
                 <span class="testimonial__mark" aria-hidden="true">“</span>
               </div>
-              <blockquote class="testimonial__quote md-body-large">
+              <blockquote class="testimonial__quote">
                 <p>${item.quote}</p>
               </blockquote>
               <figcaption class="testimonial__person">
-                <span class="testimonial__avatar product-art-bg--${AVATAR_TONES[index % AVATAR_TONES.length]}" aria-hidden="true">${initials(item.name)}</span>
+                <span class="testimonial__avatar testimonial__avatar--${AVATAR_TONES[index % AVATAR_TONES.length]}" aria-hidden="true">${initials(item.name)}</span>
                 <span class="testimonial__meta">
                   <span class="testimonial__name md-title-small">${item.name}</span>
                   <span class="testimonial__sub md-body-small">${item.meta}</span>

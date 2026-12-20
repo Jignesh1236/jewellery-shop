@@ -151,9 +151,14 @@
   overflow: hidden;
 }
 
-.search-result__thumb .product-art {
+.search-result__thumb {
+  background: var(--media-bg);
+}
+
+.search-result__thumb img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 .search-result__text {

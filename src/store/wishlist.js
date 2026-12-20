@@ -3,7 +3,7 @@
  */
 import { getProduct } from '@/data/products.js';
 
-const STORAGE_KEY = 'lumen.wishlist.v1';
+const STORAGE_KEY = 'aurea.wishlist.v1';
 const listeners = new Set();
 
 function load() {
@@ -54,3 +54,17 @@ export function toggleWishlist(id) {
   notify();
   return added;
 }
+
+export function removeFromWishlist(id) {
+  if (!ids.includes(id)) return;
+  ids = ids.filter((existing) => existing !== id);
+  notify();
+}
+
+// Keep multiple open tabs in sync.
+window.addEventListener('storage', (event) => {
+  if (event.key !== STORAGE_KEY) return;
+  ids = load();
+  const snapshot = [...ids];
+  listeners.forEach((fn) => fn(snapshot));
+});

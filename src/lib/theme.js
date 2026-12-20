@@ -3,9 +3,11 @@
  * Precedence: saved choice > prefers-color-scheme. Persists to localStorage.
  */
 
-const STORAGE_KEY = 'lumen.theme';
+const STORAGE_KEY = 'aurea.theme';
 const media = window.matchMedia('(prefers-color-scheme: dark)');
 const listeners = new Set();
+
+const THEME_COLORS = { light: '#fbf8f2', dark: '#12100c' };
 
 function getSaved() {
   try {
@@ -19,7 +21,7 @@ function apply(theme) {
   const next = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = next;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', next === 'dark' ? '#141218' : '#fef7ff');
+  if (meta) meta.setAttribute('content', THEME_COLORS[next]);
   listeners.forEach((fn) => fn(next));
 }
 

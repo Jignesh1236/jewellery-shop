@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Route transitions & shared motion plumbing
+   View Transitions API cross-fades only the page root so the sticky header and
+   footer stay rock-steady. Motion's JS hooks live in src/lib/motion.js.
+   ========================================================================== */
+
+.page-root {
+  view-transition-name: page;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(page) {
+  animation: page-out 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+::view-transition-new(page) {
+  animation: page-in 300ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Small helper for routes that fade in without the View Transitions API */
+.page-root.is-entering {
+  animation: page-in 280ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page),
+  ::view-transition-new(page) {
+    animation: none;
+  }
+
+  .page-root.is-entering {
+    animation: none;
+  }
+}

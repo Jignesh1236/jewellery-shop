@@ -2,8 +2,8 @@ import './toast.css';
 import { icon } from '@/lib/icons.js';
 
 /**
- * Snackbar-style toast notifications.
- * A single polite live region is created once; max 3 toasts visible.
+ * Toasts — quiet inverse-surface cards, bottom centre.
+ * A single polite live region is created once; max 3 toasts visible at a time.
  */
 
 const region = document.createElement('div');
@@ -19,7 +19,7 @@ const active = new Set();
 // Toasts sit above modals (so feedback inside a drawer/sheet stays visible),
 // which means they would cover a drawer's footer actions. Clear them whenever
 // a modal opens; toasts created while a modal is already open are unaffected.
-document.addEventListener('lumen:modal-opened', () => {
+document.addEventListener('aurea:modal-opened', () => {
   [...active].forEach((dismiss) => dismiss());
 });
 
@@ -28,12 +28,15 @@ document.addEventListener('lumen:modal-opened', () => {
  * @param {{ actionLabel?: string, onAction?: () => void, duration?: number }} [options]
  */
 export function showToast(message, { actionLabel, onAction, duration = 4200 } = {}) {
-  while (region.children.length >= MAX_VISIBLE) {
-    region.firstElementChild?.remove();
+  while (active.size >= MAX_VISIBLE) {
+    const oldest = active.values().next().value;
+    if (typeof oldest === 'function') oldest();
+    else break;
   }
 
   const toast = document.createElement('div');
   toast.className = 'toast';
+  toast.setAttribute('role', 'status');
 
   const text = document.createElement('span');
   text.className = 'toast__msg';

@@ -1,0 +1,92 @@
+/* Breadcrumbs — quiet editorial location trail */
+
+.breadcrumbs {
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.breadcrumbs__link,
+.breadcrumbs__text,
+.breadcrumbs__current {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* 44px comfortable tap target */
+  padding-inline: var(--space-1);
+  border-radius: var(--md-sys-shape-corner-sm);
+  overflow-wrap: anywhere;
+}
+
+.breadcrumbs__link {
+  margin-inline: calc(var(--space-1) * -1);
+  color: var(--md-sys-color-on-surface-variant);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.35em;
+  transition:
+    color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    text-decoration-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.breadcrumbs__link:first-child {
+  margin-inline-start: calc(var(--space-2) * -1);
+  padding-inline-start: var(--space-2);
+}
+
+@media (hover: hover) {
+  .breadcrumbs__link:hover {
+    color: var(--md-sys-color-primary);
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  }
+}
+
+.breadcrumbs__link:active {
+  color: var(--md-sys-color-on-surface);
+}
+
+.breadcrumbs__text {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.breadcrumbs__current {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.breadcrumbs__sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--md-sys-color-outline);
+  opacity: 0.75;
+}
+
+.breadcrumbs__sep .icon {
+  width: 14px;
+  height: 14px;
+}

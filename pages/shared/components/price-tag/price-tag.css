@@ -1,3 +1,5 @@
+/* Price tag — display serif numerals, quiet sale treatment */
+
 .price-tag {
   display: inline-flex;
   align-items: baseline;
@@ -5,31 +7,41 @@
   column-gap: 0.5rem;
   row-gap: 0.125rem;
   min-width: 0;
+  color: var(--md-sys-color-on-surface);
 }
 
 .price-tag__current {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 600;
   color: var(--md-sys-color-on-surface);
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
 }
 
+.price-tag--sale .price-tag__current {
+  color: var(--md-sys-color-error);
+}
+
 .price-tag--md .price-tag__current {
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.5rem;
 }
 
 .price-tag--lg .price-tag__current {
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   line-height: 2.25rem;
   font-weight: 500;
+  letter-spacing: 0.005em;
 }
 
 .price-tag__compare {
+  font-family: var(--font-body);
+  font-weight: 400;
   color: var(--md-sys-color-on-surface-variant);
   text-decoration: line-through;
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 75%, transparent);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -37,9 +49,11 @@
 .price-tag--md .price-tag__compare {
   font-size: 0.8125rem;
   line-height: 1.25rem;
+  letter-spacing: 0.02em;
 }
 
 .price-tag--lg .price-tag__compare {
   font-size: 1rem;
   line-height: 1.5rem;
+  letter-spacing: 0.02em;
 }

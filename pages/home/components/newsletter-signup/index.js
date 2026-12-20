@@ -1,17 +1,16 @@
 import './newsletter-signup.css';
 import { icon } from '@/lib/icons.js';
+import { BRAND } from '@/data/products.js';
 import { showToast } from '@pages/shared/components/toast/index.js';
 
-const STORAGE_KEY = 'lumen.newsletter';
-const PROMO_CODE = 'LUMEN10';
+const STORAGE_KEY = 'aurea.newsletter';
+const PROMO_CODE = BRAND?.promoCode || 'AUREA10';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function readSubscription() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (raw && typeof raw.email === 'string' && EMAIL_PATTERN.test(raw.email)) {
-      return raw;
-    }
+    if (raw && typeof raw.email === 'string' && EMAIL_PATTERN.test(raw.email)) return raw;
   } catch {
     /* corrupted or unavailable storage */
   }
@@ -48,20 +47,20 @@ export function createNewsletterSignup() {
   section.innerHTML = `
     <div class="container">
       <div class="newsletter__panel">
-        <span class="newsletter__watermark" aria-hidden="true">${icon('mail', { size: 180 })}</span>
+        <span class="newsletter__watermark" aria-hidden="true">${icon('gem', { size: 200 })}</span>
         <div class="newsletter__intro">
-          <p class="section__eyebrow md-label-large">Stay in the loop</p>
+          <p class="eyebrow">The Auréa circle</p>
           <h2 class="newsletter__title md-headline-large" id="newsletter-title">
-            Get 10% off your first order
+            Get 10% off your first piece
           </h2>
           <p class="newsletter__copy md-body-medium">
-            Join the Lumen list for early access to new drops, restocks and
-            members-only offers. One thoughtful email a week — unsubscribe anytime.
+            Join our list for first looks at new collections, limited editions and
+            private atelier events. One considered letter a week — leave anytime.
           </p>
           <ul class="newsletter__perks md-body-small">
-            <li>${icon('check', { size: 16 })}Early access to sales</li>
-            <li>${icon('check', { size: 16 })}New product drops first</li>
-            <li>${icon('check', { size: 16 })}No spam, ever</li>
+            <li>${icon('check', { size: 16 })}First access to limited editions</li>
+            <li>${icon('check', { size: 16 })}Care notes from our goldsmiths</li>
+            <li>${icon('check', { size: 16 })}No noise, ever</li>
           </ul>
         </div>
         <div class="newsletter__area" data-area></div>
@@ -75,7 +74,7 @@ export function createNewsletterSignup() {
     area.innerHTML = `
       <div class="newsletter__card newsletter__success" role="status">
         <span class="newsletter__success-icon" aria-hidden="true">${icon('check', { size: 22 })}</span>
-        <p class="newsletter__success-title md-title-large">You’re on the list!</p>
+        <p class="newsletter__success-title md-title-large">You’re on the list</p>
         <p class="newsletter__success-copy md-body-medium">
           Your welcome code is ready. Apply it at checkout on your first order —
           we also saved it for you at <strong>${email}</strong>.
@@ -106,7 +105,7 @@ export function createNewsletterSignup() {
   function renderForm() {
     area.innerHTML = `
       <form class="newsletter__card newsletter__form" novalidate>
-        <label class="newsletter__label md-title-small" for="newsletter-email">Email address</label>
+        <label class="newsletter__label md-label-large" for="newsletter-email">Email address</label>
         <div class="newsletter__row">
           <input
             class="newsletter__input md-body-large"
@@ -125,7 +124,7 @@ export function createNewsletterSignup() {
           </button>
         </div>
         <p class="newsletter__hint md-body-small" id="newsletter-hint">
-          By subscribing you agree to receive marketing emails from Lumen. Read our
+          By subscribing you agree to receive emails from Auréa. Read our
           <a href="/privacy">privacy policy</a>.
         </p>
         <p class="newsletter__error md-body-small" id="newsletter-error" data-error hidden>
@@ -161,7 +160,6 @@ export function createNewsletterSignup() {
       renderSuccess(email);
     });
 
-    // Clear the error as soon as the user fixes the value.
     input.addEventListener('input', () => {
       if (input.getAttribute('aria-invalid') !== 'true') return;
       const { error } = validate(input.value);

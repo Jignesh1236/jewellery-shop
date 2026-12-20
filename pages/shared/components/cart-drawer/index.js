@@ -1,6 +1,6 @@
 import './cart-drawer.css';
 import { icon } from '@/lib/icons.js';
-import { productArt } from '@/lib/product-art.js';
+import { BRAND } from '@/data/products.js';
 import { createModal } from '@pages/shared/components/modal/index.js';
 import { formatPrice } from '@pages/shared/components/price-tag/index.js';
 import {
@@ -12,30 +12,34 @@ import {
   setQty,
 } from '@/store/cart.js';
 
-const FREE_SHIPPING_AT = 75;
+const FREE_SHIPPING_AT = Number(BRAND?.freeShippingThreshold) || 250;
 const MAX_QTY = 99;
 
-function lineTemplate({ product, qty }) {
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ESCAPES[c]);
+
+function lineTemplate({ key, product, qty, option }) {
+  const alt = esc(product.gallery?.[0]?.alt || product.name);
   return `
-    <li class="cart-line" data-id="${product.id}">
-      <a class="cart-line__media product-art-bg--${product.bg}" href="/product/${product.slug}" tabindex="-1" aria-hidden="true">
-        ${productArt(product.art)}
+    <li class="cart-line" data-key="${esc(key)}">
+      <a class="cart-line__media" href="/product/${esc(product.slug)}" tabindex="-1" aria-hidden="true">
+        <img class="cart-line__img" src="${esc(product.image)}" alt="${alt}" width="80" height="80" loading="lazy" decoding="async" />
       </a>
       <div class="cart-line__info">
-        <a class="cart-line__name md-title-small" href="/product/${product.slug}">${product.name}</a>
-        <p class="cart-line__meta md-body-small">${product.categoryLabel} · ${formatPrice(product.price)} each</p>
+        <a class="cart-line__name md-title-small" href="/product/${esc(product.slug)}">${esc(product.name)}</a>
+        <p class="cart-line__meta md-body-small">${esc(option || product.categoryLabel)} · ${formatPrice(product.price)} each</p>
         <div class="cart-line__controls">
-          <div class="qty-stepper" role="group" aria-label="Quantity for ${product.name}">
-            <button class="icon-btn icon-btn--sm qty-stepper__btn" type="button" data-dec aria-label="Decrease quantity of ${product.name}" ${qty <= 1 ? 'disabled' : ''}>
+          <div class="qty-stepper" role="group" aria-label="Quantity for ${esc(product.name)}">
+            <button class="icon-btn icon-btn--sm qty-stepper__btn" type="button" data-dec aria-label="Decrease quantity of ${esc(product.name)}" ${qty <= 1 ? 'disabled' : ''}>
               ${icon('minus', { size: 18 })}
             </button>
             <span class="qty-stepper__value md-label-large" aria-hidden="true">${qty}</span>
-            <button class="icon-btn icon-btn--sm qty-stepper__btn" type="button" data-inc aria-label="Increase quantity of ${product.name}" ${qty >= MAX_QTY ? 'disabled' : ''}>
+            <button class="icon-btn icon-btn--sm qty-stepper__btn" type="button" data-inc aria-label="Increase quantity of ${esc(product.name)}" ${qty >= MAX_QTY ? 'disabled' : ''}>
               ${icon('plus', { size: 18 })}
             </button>
           </div>
           <span class="cart-line__price md-title-small">${formatPrice(product.price * qty)}</span>
-          <button class="icon-btn icon-btn--sm cart-line__remove" type="button" data-remove aria-label="Remove ${product.name} from cart">
+          <button class="icon-btn icon-btn--sm cart-line__remove" type="button" data-remove aria-label="Remove ${esc(product.name)} from bag">
             ${icon('trash', { size: 18 })}
           </button>
         </div>
@@ -47,13 +51,13 @@ function emptyTemplate() {
   return `
     <div class="cart-drawer__empty">
       <span class="cart-drawer__empty-icon">${icon('bag', { size: 30 })}</span>
-      <p class="md-title-medium">Your cart is empty</p>
-      <p class="md-body-medium">Looks like you haven’t added anything yet. Explore our favourites to get started.</p>
-      <a class="btn btn--filled" href="/shop">Start shopping</a>
+      <p class="md-title-medium">Your bag is empty</p>
+      <p class="md-body-medium">Pieces you add will wait for you here. Explore the collection to find something to keep.</p>
+      <a class="btn btn--filled" href="/shop">Explore the collection</a>
     </div>`;
 }
 
-/** Mini-cart right sheet. @returns {{ open: () => void, close: () => void }} */
+/** Mini-bag right sheet. @returns {{ open: () => void, close: () => void }} */
 export function createCartDrawer() {
   const titleId = 'cart-drawer-title';
 
@@ -62,7 +66,7 @@ export function createCartDrawer() {
   content.innerHTML = `
     <div class="cart-drawer__head">
       <h2 class="cart-drawer__title md-title-large" id="${titleId}">
-        Your cart
+        Your bag
         <span class="cart-drawer__count md-title-small" data-count aria-live="polite"></span>
       </h2>
     </div>
@@ -105,44 +109,46 @@ export function createCartDrawer() {
       <p class="cart-drawer__note md-body-small">
         ${
           remaining > 0
-            ? `Add ${formatPrice(remaining)} more for free shipping. Taxes calculated at checkout.`
-            : 'Your order qualifies for free shipping. Taxes calculated at checkout.'
+            ? `Add ${formatPrice(remaining)} more for complimentary shipping. Taxes calculated at checkout.`
+            : 'Your order qualifies for complimentary shipping. Taxes calculated at checkout.'
         }
       </p>
       <div class="cart-drawer__actions">
-        <a class="btn btn--outlined" href="/cart">View cart</a>
+        <a class="btn btn--outlined" href="/cart">View bag</a>
         <a class="btn btn--filled" href="/checkout">Checkout ${icon('arrowRight', { size: 18 })}</a>
       </div>`;
   }
 
-  // Event delegation for quantity steppers and remove
   body.addEventListener('click', (event) => {
     const line = event.target.closest('.cart-line');
     if (!line) return;
-    const id = line.dataset.id;
+    const key = line.dataset.key;
+    const value = Number(line.querySelector('.qty-stepper__value').textContent);
 
     if (event.target.closest('[data-inc]')) {
-      setQty(id, Number(line.querySelector('.qty-stepper__value').textContent) + 1);
-      body.querySelector(`.cart-line[data-id="${id}"] [data-inc]`)?.focus();
+      setQty(key, value + 1);
+      body.querySelector(`.cart-line[data-key="${CSS.escape(key)}"] [data-inc]`)?.focus();
     } else if (event.target.closest('[data-dec]')) {
-      setQty(id, Number(line.querySelector('.qty-stepper__value').textContent) - 1);
-      body.querySelector(`.cart-line[data-id="${id}"] [data-dec]`)?.focus();
+      setQty(key, value - 1);
+      body.querySelector(`.cart-line[data-key="${CSS.escape(key)}"] [data-dec]`)?.focus();
     } else if (event.target.closest('[data-remove]')) {
       const index = [...body.querySelectorAll('.cart-line')].indexOf(line);
-      removeFromCart(id);
-      // Move focus to a sensible neighbour after re-render
+      removeFromCart(key);
       const lines = [...body.querySelectorAll('.cart-line')];
       const next = lines[index] || lines[index - 1];
-      if (next) {
-        next.querySelector('[data-remove]')?.focus();
-      } else {
-        body.querySelector('.cart-drawer__empty a')?.focus();
-      }
+      if (next) next.querySelector('[data-remove]')?.focus();
+      else body.querySelector('.cart-drawer__empty a')?.focus();
     }
   });
 
-  onCartChange(render);
+  const unsubscribe = onCartChange(render);
   render();
+
+  const destroyModal = modal.destroy;
+  modal.destroy = () => {
+    unsubscribe();
+    destroyModal();
+  };
 
   return {
     open: () => modal.open(),

@@ -2,8 +2,9 @@ import './modal.css';
 import { icon } from '@/lib/icons.js';
 
 /**
- * Generic M3 dialog primitive: scrim, focus trap, Esc close, scroll lock,
+ * Generic dialog primitive: scrim, focus trap, Esc close, scroll lock,
  * focus restore. Used as the base for drawers, sheets and overlays.
+ * Dispatches `aurea:modal-opened` on `document` each time it opens.
  *
  * @param {object} options
  * @param {'center'|'left'|'right'|'top'} [options.variant]
@@ -114,11 +115,13 @@ export function createModal({
     openCount = (openCount || 0) + 1;
     document.documentElement.classList.add('modal-open');
     document.addEventListener('keydown', onKeydown, true);
-    document.dispatchEvent(new CustomEvent('lumen:modal-opened'));
+    document.dispatchEvent(new CustomEvent('aurea:modal-opened'));
 
     const target =
       panel.querySelector('[data-autofocus]') || getFocusable()[0] || panel;
-    requestAnimationFrame(() => target.focus({ preventScroll: true }));
+    requestAnimationFrame(() => {
+      if (isOpen) target.focus({ preventScroll: true });
+    });
   }
 
   function close({ restoreFocus = true } = {}) {
@@ -131,6 +134,7 @@ export function createModal({
     if (openCount === 0) document.documentElement.classList.remove('modal-open');
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clearTimeout(closeTimer);
     closeTimer = setTimeout(() => {
       if (!isOpen) root.hidden = true;
     }, reduce ? 0 : 260);
@@ -157,6 +161,8 @@ export function createModal({
     },
     destroy() {
       close({ restoreFocus: false });
+      clearTimeout(closeTimer);
+      root.removeEventListener('click', onRootClick);
       root.remove();
     },
   };
