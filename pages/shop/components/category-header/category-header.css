@@ -1,0 +1,23 @@
+/* Shop header — editorial title block */
+
+.shop-header {
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 2vw, 1.5rem);
+}
+
+.shop-header__title {
+  margin-bottom: var(--space-3);
+  color: var(--md-sys-color-on-surface);
+}
+
+.shop-header__lead {
+  max-width: 46rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.shop-header__meta {
+  margin-top: var(--space-4);
+  color: var(--md-sys-color-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.6875rem;
+}

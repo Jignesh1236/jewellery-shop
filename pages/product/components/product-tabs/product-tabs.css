@@ -1,0 +1,103 @@
+/* Product info tabs */
+
+.product-tabs {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  padding-top: var(--space-4);
+}
+
+.product-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  margin-bottom: var(--space-5);
+}
+
+.product-tabs__tab {
+  position: relative;
+  min-height: 3rem;
+  padding-inline: 2px;
+  color: var(--md-sys-color-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  transition: color 180ms var(--md-sys-motion-easing-standard);
+}
+
+.product-tabs__tab::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--md-sys-color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--md-sys-motion-easing-emphasized);
+}
+
+.product-tabs__tab[aria-selected='true'] {
+  color: var(--md-sys-color-on-surface);
+}
+
+.product-tabs__tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+.product-tabs__panel {
+  outline: none;
+}
+
+.product-tabs__panel:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 4px;
+  border-radius: var(--md-sys-shape-corner-sm);
+}
+
+.product-tabs__lead {
+  max-width: 62ch;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.product-tabs__specs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  max-width: 46rem;
+}
+
+.product-tabs__specs > div {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.product-tabs__specs dt {
+  color: var(--md-sys-color-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.6875rem;
+  padding-top: 3px;
+}
+
+.product-tabs__specs dd {
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+}
+
+.product-tabs__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 62ch;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (max-width: 479px) {
+  .product-tabs__specs > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

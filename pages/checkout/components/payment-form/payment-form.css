@@ -1,0 +1,12 @@
+/* Payment form */
+
+.checkout-fieldset__secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.checkout-fieldset__secure .icon {
+  color: var(--md-sys-color-secondary);
+}

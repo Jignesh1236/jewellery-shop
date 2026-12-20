@@ -1,0 +1,104 @@
+/* Active filter chips — warm champagne pills with a 48px remove target */
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.active-filters[hidden] {
+  display: none;
+}
+
+.active-filters__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.active-filters__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 3rem;
+  max-width: 100%;
+  padding: 0 0.125rem 0 0.9375rem;
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-secondary) 26%, transparent);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.active-filters__label {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.active-filters__remove {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: inherit;
+  transition: background-color var(--md-sys-motion-duration-short3) linear;
+}
+
+/* extend the hit area to 48px without growing the chip */
+.active-filters__remove::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+}
+
+@media (hover: hover) {
+  .active-filters__remove:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}
+
+.active-filters__remove:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 1px;
+}
+
+.active-filters__remove .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.active-filters__clear {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: var(--space-2);
+  border-radius: var(--md-sys-shape-corner-sm);
+  color: var(--md-sys-color-primary);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color var(--md-sys-motion-duration-short4) linear;
+}
+
+@media (hover: hover) {
+  .active-filters__clear:hover {
+    text-decoration-color: currentColor;
+  }
+}

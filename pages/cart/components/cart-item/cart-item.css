@@ -1,0 +1,112 @@
+/* Cart line item */
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.cart-item:first-child {
+  padding-top: 0;
+}
+
+.cart-item__media {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-md);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--media-bg);
+}
+
+.cart-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.cart-item__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.cart-item__collection {
+  margin-bottom: 2px;
+  font-size: 0.625rem;
+}
+
+.cart-item__name {
+  line-height: 1.25;
+}
+
+.cart-item__name a {
+  border-radius: var(--md-sys-shape-corner-xs);
+}
+
+@media (hover: hover) {
+  .cart-item__name a:hover {
+    color: var(--md-sys-color-primary);
+  }
+}
+
+.cart-item__option {
+  margin-top: 2px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.cart-item__unit {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.cart-item__remove {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (hover: hover) {
+  .cart-item__remove:hover {
+    color: var(--md-sys-color-error);
+    background: color-mix(in srgb, var(--md-sys-color-error) 10%, transparent);
+  }
+}
+
+.cart-item__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.cart-item__total {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cart-item__note {
+  color: var(--md-sys-color-secondary);
+}
+
+.cart-item__note[hidden] {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .cart-item {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}

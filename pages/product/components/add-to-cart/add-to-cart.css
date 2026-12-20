@@ -1,0 +1,55 @@
+/* Purchase actions */
+
+.add-to-cart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.add-to-cart__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.add-to-cart__primary {
+  flex: 1 1 auto;
+}
+
+.add-to-cart__primary.is-added {
+  --btn-container: var(--md-sys-color-secondary);
+  --btn-label: var(--md-sys-color-on-secondary);
+}
+
+.add-to-cart__wish {
+  flex: none;
+  width: 3.25rem;
+  height: auto;
+  min-height: 3.25rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface);
+}
+
+.add-to-cart__wish.is-active {
+  color: var(--md-sys-color-tertiary);
+  border-color: color-mix(in srgb, var(--md-sys-color-tertiary) 45%, transparent);
+}
+
+.add-to-cart__wish.is-active .icon path {
+  fill: currentColor;
+}
+
+.add-to-cart__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: var(--space-1);
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+}
+
+.add-to-cart__note .icon {
+  flex: none;
+  color: var(--md-sys-color-secondary);
+}

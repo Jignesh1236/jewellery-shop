@@ -1,0 +1,72 @@
+/* Sort select — pill-shaped native select with a visible label */
+
+.sort-select {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sort-select__label {
+  flex: none;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sort-select__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.sort-select__input {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 3rem;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 2.5rem 0 1rem;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition:
+    border-color var(--md-sys-motion-duration-short3) linear,
+    background-color var(--md-sys-motion-duration-short3) linear;
+}
+
+@media (hover: hover) {
+  .sort-select__input:hover {
+    border-color: var(--md-sys-color-on-surface-variant);
+  }
+}
+
+.sort-select__input:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  border-color: var(--md-sys-color-primary);
+}
+
+.sort-select__chevron {
+  position: absolute;
+  right: 0.875rem;
+  top: 50%;
+  display: inline-flex;
+  color: var(--md-sys-color-on-surface-variant);
+  transform: translateY(-50%);
+  pointer-events: none;
+}

@@ -1,0 +1,25 @@
+/* Cart list */
+
+.cart-list {
+  min-width: 0;
+}
+
+.cart-list__count {
+  margin-bottom: var(--space-4);
+  color: var(--md-sys-color-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.6875rem;
+}
+
+.cart-list__items {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.cart-list__items > .cart-item:first-child {
+  padding-top: var(--space-5);
+}
+
+.cart-list__continue {
+  margin-top: var(--space-4);
+}

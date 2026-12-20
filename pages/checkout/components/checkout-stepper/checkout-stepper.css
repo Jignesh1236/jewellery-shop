@@ -1,0 +1,55 @@
+/* Checkout progress indicator */
+
+.checkout-stepper__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+}
+
+.checkout-stepper__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.checkout-stepper__marker {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--md-sys-color-outline);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-stepper__label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.6875rem;
+}
+
+.checkout-stepper__item.is-done {
+  color: var(--md-sys-color-primary);
+}
+
+.checkout-stepper__item.is-done .checkout-stepper__marker {
+  background: var(--md-sys-color-primary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.checkout-stepper__item.is-current {
+  color: var(--md-sys-color-on-surface);
+}
+
+.checkout-stepper__item.is-current .checkout-stepper__marker {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}

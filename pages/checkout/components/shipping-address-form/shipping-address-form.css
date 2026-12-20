@@ -1,0 +1,7 @@
+/* Shipping address extras */
+
+.checkout-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}

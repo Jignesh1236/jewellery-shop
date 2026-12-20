@@ -1,0 +1,82 @@
+/* Order confirmation page */
+
+.confirm-page__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+  padding-bottom: var(--space-6);
+}
+
+.confirm-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.confirm-page__missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+  text-align: center;
+}
+
+.confirm-page__missing-icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 999px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.confirm-page__missing p {
+  max-width: 46ch;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.confirm-page__missing a:not(.btn) {
+  color: var(--md-sys-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.confirm-page__missing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .confirm-page__body {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .confirm-page__actions {
+    display: none;
+  }
+
+  .confirm-page__body {
+    display: block;
+  }
+
+  .order-items,
+  .order-totals {
+    border-color: #ccc;
+    background: #fff;
+    margin-bottom: 1rem;
+    break-inside: avoid;
+  }
+}

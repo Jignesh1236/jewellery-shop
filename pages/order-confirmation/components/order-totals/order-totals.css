@@ -1,0 +1,65 @@
+/* Order totals card */
+
+.order-totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-lg);
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.order-totals__title {
+  color: var(--md-sys-color-on-surface);
+}
+
+.order-totals__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.order-totals__rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.9375rem;
+}
+
+.order-totals__rows dd {
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.order-totals__discount dd {
+  color: var(--md-sys-color-primary);
+}
+
+.order-totals__paid {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  margin-top: var(--space-1);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.order-totals__paid-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.order-totals__method {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.order-totals__method .icon {
+  color: var(--md-sys-color-secondary);
+}

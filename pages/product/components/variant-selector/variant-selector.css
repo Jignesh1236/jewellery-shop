@@ -1,0 +1,91 @@
+/* Variant selector — radio chips with visible check state */
+
+.variant-selector {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.variant-selector__legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  color: var(--md-sys-color-on-surface);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.6875rem;
+}
+
+.variant-selector__chosen {
+  color: var(--md-sys-color-on-surface-variant);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.variant-selector__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.variant-option {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.variant-option__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.variant-option__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  transition:
+    background-color 160ms var(--md-sys-motion-easing-standard),
+    color 160ms var(--md-sys-motion-easing-standard),
+    border-color 160ms var(--md-sys-motion-easing-standard);
+}
+
+@media (hover: hover) {
+  .variant-option:hover .variant-option__chip {
+    border-color: var(--md-sys-color-on-surface);
+  }
+}
+
+.variant-option__input:checked + .variant-option__chip {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.variant-option__input:checked + .variant-option__chip::before {
+  content: '✓';
+  margin-inline-end: 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.variant-option__input:focus-visible + .variant-option__chip {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.variant-option__input:disabled + .variant-option__chip {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}

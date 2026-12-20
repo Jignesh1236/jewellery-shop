@@ -1,0 +1,112 @@
+/* Order confirmation header */
+
+.confirm-header {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.confirm-header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.confirm-header__icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: var(--space-4);
+  border-radius: 999px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.confirm-header__title {
+  margin-bottom: var(--space-3);
+  color: var(--md-sys-color-on-surface);
+}
+
+.confirm-header__lead {
+  max-width: 44ch;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.confirm-header__lead strong {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+}
+
+.confirm-header__number-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding: 0.375rem 0.5rem 0.375rem 1rem;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.confirm-header__number-row .md-label-medium {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.6875rem;
+}
+
+.confirm-header__number {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--md-sys-color-on-surface);
+  user-select: all;
+}
+
+.confirm-header__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(100%, 34rem);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  text-align: start;
+}
+
+.confirm-header__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.confirm-header__step-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--md-sys-color-outline);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.confirm-header__step.is-done .confirm-header__step-num {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.confirm-header__step-title {
+  display: block;
+  color: var(--md-sys-color-on-surface);
+}
+
+.confirm-header__step-text {
+  display: block;
+  margin-top: 1px;
+  color: var(--md-sys-color-on-surface-variant);
+}

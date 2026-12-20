@@ -1,0 +1,101 @@
+/* Checkout page */
+
+.checkout-page__crumbs {
+  padding-top: var(--space-4);
+}
+
+.checkout-page__hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.checkout-page__title {
+  color: var(--md-sys-color-on-surface);
+}
+
+.checkout-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.checkout-form__summary {
+  padding: var(--space-4);
+  border: 1px solid var(--md-sys-color-error);
+  border-radius: var(--md-sys-shape-corner-md);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.checkout-form__summary[hidden] {
+  display: none;
+}
+
+.checkout-form__summary ul {
+  margin-top: var(--space-2);
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.checkout-form__summary a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.checkout-form__summary:focus-visible {
+  outline: 2px solid var(--md-sys-color-error);
+  outline-offset: 2px;
+}
+
+.checkout-page__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: clamp(2rem, 6vw, 4rem);
+  text-align: center;
+}
+
+.checkout-page__empty-icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 999px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.checkout-page__empty p {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (min-width: 960px) {
+  .checkout-page__layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .checkout-page__layout > div:last-child {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .checkout-summary__toggle {
+    pointer-events: none;
+  }
+
+  .checkout-summary__toggle-icon {
+    display: none;
+  }
+}
