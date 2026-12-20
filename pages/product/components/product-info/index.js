@@ -20,11 +20,14 @@ export function createProductInfo(product) {
     <div class="product-info__price" data-price>${renderPriceTag({ price: product.price, compareAt: product.compareAt, size: 'lg' })}</div>
     <p class="md-body-large product-info__blurb">${product.blurb}</p>
     <p class="product-info__material md-body-small">${product.material}</p>
-    <p class="product-info__stock md-body-small" data-stock>
-      <span class="product-info__stock-dot" aria-hidden="true"></span>
-      <span data-stock-text></span>
-    </p>
-    <p class="product-info__sku md-label-medium">SKU ${product.sku}</p>
+    <div class="product-info__meta">
+      <p class="product-info__stock md-body-small" data-stock>
+        <span class="product-info__stock-dot" aria-hidden="true"></span>
+        <span data-stock-text></span>
+      </p>
+      <span class="product-info__sep" aria-hidden="true">·</span>
+      <p class="product-info__sku md-label-medium">SKU ${product.sku}</p>
+    </div>
     <p class="visually-hidden" aria-live="polite" data-live></p>`;
 
   const stockText = root.querySelector('[data-stock-text]');

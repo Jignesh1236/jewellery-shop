@@ -2,8 +2,9 @@
 
 .quantity-selector {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
 }
 
 .quantity-selector__label {
@@ -11,6 +12,19 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.6875rem;
+}
+
+.quantity-selector .quantity-selector__control {
+  align-self: center;
+}
+
+.quantity-selector .quantity-selector__note {
+  flex-basis: 100%;
+  min-height: 0;
+}
+
+.quantity-selector .quantity-selector__note:empty {
+  display: none;
 }
 
 .quantity-selector__control {

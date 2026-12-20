@@ -5,6 +5,9 @@
   flex-direction: column;
   gap: var(--space-3);
   min-width: 0;
+  /* Fit the 4:5 stage, thumbs and page chrome inside one screen */
+  width: min(100%, max(13rem, calc((100svh - 15rem) * 0.8)));
+  margin-inline: auto;
 }
 
 .product-gallery__stage {
@@ -84,5 +87,11 @@
   .product-gallery__thumb {
     width: 5.25rem;
     height: 5.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .product-gallery {
+    width: min(100%, max(17rem, calc((100svh - 19rem) * 0.8)));
   }
 }
