@@ -41,6 +41,14 @@
   }
 }
 
+@media (min-width: 1200px) {
+  .hero__panel {
+    gap: var(--space-8);
+    padding: 72px 64px;
+    min-height: 38rem;
+  }
+}
+
 /* ---- Content ---- */
 
 .hero__content {
@@ -173,6 +181,12 @@
 
   .hero__disc {
     width: min(100%, 23rem);
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero__disc {
+    width: min(100%, 26rem);
   }
 }
 

@@ -136,11 +136,32 @@
   --state-disabled-container: 0.12;
 
   /* ---------- Layout ---------- */
-  --page-max: 75rem; /* 1200px content width */
+  /* Content spans the full screen width minus responsive page gutters.
+     The max only kicks in on ultra-wide displays (> 1920px). */
+  --page-max: 120rem; /* 1920px */
+  --gutter-page: 1rem; /* compact; scales up at 600 / 840 / 1200 */
   --margin-compact: 1rem;
   --margin-expanded: 1.5rem;
   --gutter: 1.5rem;
   --target-min: 3rem; /* 48px */
+}
+
+@media (min-width: 600px) {
+  :root {
+    --gutter-page: 1.5rem;
+  }
+}
+
+@media (min-width: 840px) {
+  :root {
+    --gutter-page: 2rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter-page: 3rem;
+  }
 }
 
 [data-theme='dark'] {
