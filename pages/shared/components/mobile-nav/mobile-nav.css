@@ -1,0 +1,119 @@
+/* Mobile navigation drawer */
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 100%;
+  padding: 12px 12px 20px;
+}
+
+.mobile-nav__head {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding-inline: 8px;
+  padding-inline-end: 56px; /* space for the modal close button */
+  margin-bottom: 8px;
+}
+
+.mobile-nav__head .brand {
+  margin-inline-start: -6px;
+}
+
+.mobile-nav__section {
+  padding-block: 4px;
+}
+
+.mobile-nav__links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mobile-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 3rem;
+  padding: 10px 16px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0.0094rem;
+  text-align: start;
+  transition:
+    background-color 150ms var(--md-sys-motion-easing-standard),
+    color 150ms var(--md-sys-motion-easing-standard);
+}
+
+.mobile-nav__link .icon {
+  flex: none;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (hover: hover) {
+  .mobile-nav__link:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+  }
+
+  .mobile-nav__link:hover .icon {
+    color: var(--md-sys-color-primary);
+  }
+}
+
+.mobile-nav__link:active {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+}
+
+.mobile-nav__links--secondary .mobile-nav__link {
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 3rem;
+  padding-block: 8px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 400;
+}
+
+.mobile-nav__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-highest);
+}
+
+.mobile-nav__icon .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.mobile-nav__divider {
+  height: 1px;
+  margin: 8px 16px;
+  background: var(--md-sys-color-outline-variant);
+}
+
+.mobile-nav__foot {
+  margin-top: auto;
+  padding: 24px 8px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-nav__cta {
+  width: 100%;
+}
+
+.mobile-nav__foot p {
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+}
