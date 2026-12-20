@@ -3,7 +3,6 @@ import { brandMark, icon } from '@/lib/icons.js';
 import { getTheme, onThemeChange, toggleTheme } from '@/lib/theme.js';
 import { getCartCount, onCartChange } from '@/store/cart.js';
 import { getWishlist, onWishlistChange } from '@/store/wishlist.js';
-import { BRAND } from '@/data/products.js';
 
 const NAV_LINKS = [
   { label: 'All jewellery', href: '/shop' },
@@ -41,9 +40,8 @@ function isCurrentLink(link, pathname, search) {
 }
 
 /**
- * Sticky top bar: Auréa brand, editorial primary nav, search / wishlist /
- * account / theme / bag actions. Condenses on scroll (announcement bar folds
- * away, hairline border + subtle elevation appear).
+ * Sticky top bar: Auréa brand, primary nav, search / wishlist /
+ * account / theme / bag actions. Condenses on scroll (subtle elevation appears).
  *
  * Note: the theme button uses `data-theme-toggle` so it never collides with
  * the `<html data-theme="light|dark">` attribute used for theming.
@@ -52,19 +50,9 @@ function isCurrentLink(link, pathname, search) {
  * @returns {HTMLElement}
  */
 export function createSiteHeader({ onSearch, onCart, onMenu } = {}) {
-  const threshold = Number(BRAND?.freeShippingThreshold) || 250;
-
   const header = document.createElement('header');
   header.className = 'site-header';
   header.innerHTML = `
-    <div class="site-header__announce">
-      <p class="site-header__announce-text">
-        Complimentary shipping on orders over $${threshold}
-        <span class="site-header__announce-dot" aria-hidden="true">·</span>
-        30-day returns
-      </p>
-    </div>
-
     <div class="container site-header__inner">
       <button class="icon-btn site-header__menu-btn" type="button" aria-label="Open navigation menu" aria-haspopup="dialog" data-menu>
         ${icon('menu', { size: 22 })}

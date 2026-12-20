@@ -1,11 +1,9 @@
 import './hero-banner.css';
 import { icon } from '@/lib/icons.js';
-import { BRAND } from '@/data/products.js';
 import { renderRatingStars } from '@pages/shared/components/rating-stars/index.js';
 
 /** Home hero: editorial headline + portrait photography, CTAs and trust bar. */
 export function createHeroBanner() {
-  const threshold = Number(BRAND?.freeShippingThreshold) || 250;
   const section = document.createElement('section');
   section.className = 'hero';
   section.setAttribute('aria-labelledby', 'hero-title');
@@ -28,11 +26,6 @@ export function createHeroBanner() {
           </a>
           <a class="btn btn--outlined btn--lg" href="/about">Our story</a>
         </div>
-        <ul class="hero__trust" aria-label="Maison benefits">
-          <li class="hero__trust-item">${icon('truck', { size: 20 })}<span>Complimentary shipping over $${threshold}</span></li>
-          <li class="hero__trust-item">${icon('returns', { size: 20 })}<span>30-day returns &amp; exchanges</span></li>
-          <li class="hero__trust-item">${icon('shield', { size: 20 })}<span>Two-year craftsmanship warranty</span></li>
-        </ul>
       </div>
 
       <div class="hero__visual" data-reveal data-reveal-delay="1">
@@ -48,9 +41,6 @@ export function createHeroBanner() {
               decoding="async"
               data-parallax="0.45" />
           </div>
-          <figcaption class="hero__caption md-body-small">
-            The Solitaire Edit — 18k recycled gold, 0.5ct brilliant diamonds.
-          </figcaption>
         </figure>
 
         <div class="hero__chip hero__chip--rating">
